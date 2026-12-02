@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=tv3">
+  <link rel="stylesheet" href="assets/css/site.css?v=tv4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -72,16 +72,22 @@
         <p class="hero-lead">Shai Rodogovsky — A Service provider of Visions</p>
 
         <div class="hero-shelf" aria-label="Portfolio books">
-          <button class="shelf-book shelf-book--cutting" type="button" data-open-book="cutting" aria-haspopup="dialog" aria-controls="book-portfolio" aria-label="Open The Cutting Edge">
-            <span class="shelf-book-3d" aria-hidden="true">
-              <span class="shelf-spine"></span>
-              <span class="shelf-pages"></span>
-              <span class="shelf-cover">
-                <img src="assets/cutting-face.jpg?v=7" alt="" width="900" height="1200">
-              </span>
-            </span>
-            <span class="shelf-book-cta">Switch on · The Cutting Edge →</span>
-          </button>
+          <div class="hero-tv-wrap">
+            <div class="hero-tv" id="hero-tv">
+              <button class="hero-tv-screen" type="button" data-hero-tv-open aria-haspopup="dialog" aria-controls="book-portfolio" aria-label="Open The Cutting Edge television">
+                <img id="hero-tv-img" src="assets/thumbs/wheeler.jpg" alt="" width="640" height="360">
+                <span class="hero-tv-bug" id="hero-tv-bug">CH 01</span>
+              </button>
+              <div class="hero-tv-bar"><span>BEYOND · THE CUTTING EDGE</span><span class="hero-tv-led" aria-hidden="true"></span></div>
+            </div>
+            <div class="hero-tv-stand" aria-hidden="true"></div>
+            <div class="hero-tv-controls">
+              <button type="button" class="hero-tv-btn" data-hero-ch="-1" aria-label="Previous channel">CH −</button>
+              <span class="hero-tv-title" id="hero-tv-title">Wheeler Dealers World Tour</span>
+              <button type="button" class="hero-tv-btn" data-hero-ch="1" aria-label="Next channel">CH +</button>
+            </div>
+            <button class="shelf-book-cta hero-tv-cta" type="button" data-hero-tv-open>Switch on · The Cutting Edge →</button>
+          </div>
 
           <button class="shelf-book shelf-book--blink shelf-book--tilt" type="button" data-open-book="blink" aria-haspopup="dialog" aria-controls="book-portfolio" aria-label="Open In the Blink of AI">
             <span class="shelf-book-3d" aria-hidden="true">
@@ -280,6 +286,6 @@
     <p>© 2026 Shai Rodogovsky · Rodofilms Ltd</p>
   </footer>
 
-  <script src="assets/js/site.js?v=tv3" defer></script>
+  <script src="assets/js/site.js?v=tv4" defer></script>
 </body>
 </html>

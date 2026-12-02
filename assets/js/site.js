@@ -957,6 +957,54 @@
     }, 180);
   }
 
+  /* Hero TV: surf channels on the homepage set; screen opens the full TV */
+  var heroTvImg = document.getElementById("hero-tv-img");
+  var heroTvBug = document.getElementById("hero-tv-bug");
+  var heroTvTitle = document.getElementById("hero-tv-title");
+  var heroTvPages = flatten(catalogs.cutting);
+  var heroIndex = 0;
+  var heroTimer = null;
+
+  function setHeroChannel(index) {
+    if (!heroTvPages.length) return;
+    heroIndex = ((index % heroTvPages.length) + heroTvPages.length) % heroTvPages.length;
+    var page = heroTvPages[heroIndex];
+    if (heroTvImg) heroTvImg.src = page.image;
+    if (heroTvBug) heroTvBug.textContent = channelLabel(heroIndex);
+    if (heroTvTitle) heroTvTitle.textContent = page.title;
+  }
+
+  function stopHeroAuto() {
+    if (heroTimer) {
+      window.clearInterval(heroTimer);
+      heroTimer = null;
+    }
+  }
+
+  document.querySelectorAll("[data-hero-ch]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      stopHeroAuto();
+      setHeroChannel(heroIndex + Number(btn.getAttribute("data-hero-ch") || 1));
+    });
+  });
+
+  document.querySelectorAll("[data-hero-tv-open]").forEach(function (btn) {
+    btn.addEventListener("click", function (event) {
+      event.preventDefault();
+      stopHeroAuto();
+      openBook("cutting", heroIndex);
+    });
+  });
+
+  if (heroTvImg && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroTimer = window.setInterval(function () {
+      if (document.body.classList.contains("book-open")) return;
+      setHeroChannel(heroIndex + 1);
+    }, 4500);
+    var heroTvEl = document.getElementById("hero-tv");
+    if (heroTvEl) heroTvEl.addEventListener("pointerenter", stopHeroAuto);
+  }
+
   function nextChannel() {
     switchChannelTo(bookIndex + 1);
   }
