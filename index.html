@@ -3,188 +3,283 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BeyondReel</title>
-  <style>
-    * { box-sizing: border-box; }
+  <title>Shai Rodogovsky | Editor and AI Filmmaker</title>
+  <meta name="description" content="Shai Rodogovsky, editor and AI filmmaker. Fifteen years cutting documentary for the BBC, Channel 4, Channel 5 and Discovery. Films made where no camera went, and the tools that make them.">
+  <meta name="theme-color" content="#07111f">
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #111;
-      color: #fff;
-      text-align: center;
-      padding: 40px 20px;
-    }
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://beyondreel.ai/">
+  <meta property="og:title" content="Shai Rodogovsky | Editor and AI Filmmaker">
+  <meta property="og:description" content="Fifteen years cutting documentary for the BBC, Channel 4, Channel 5 and Discovery. Films made where no camera went, and the tools that make them.">
+  <meta property="og:image" content="https://beyondreel.ai/assets/beyond-reel-logo.png">
+  <meta property="og:site_name" content="Beyond Reel">
 
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shai Rodogovsky | Editor and AI Filmmaker">
+  <meta name="twitter:description" content="Fifteen years cutting documentary for the BBC, Channel 4, Channel 5 and Discovery. Films made where no camera went, and the tools that make them.">
+  <meta name="twitter:image" content="https://beyondreel.ai/assets/beyond-reel-logo.png">
 
-    h1 {
-      font-size: 48px;
-      margin-bottom: 10px;
-    }
-
-    h1 span { color: #FFC107; }
-
-    p.subtitle {
-      font-size: 20px;
-      color: #ccc;
-      margin-bottom: 30px;
-    }
-
-    .video-wrap {
-      position: relative;
-      width: 100%;
-      padding-top: 56.25%;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #000;
-    }
-
-    .video-wrap iframe {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      border: 0;
-    }
-
-    .section-label {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #aaa;
-      margin: 50px 0 14px;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      text-align: left;
-    }
-
-    .video-card h3 {
-      font-size: 15px;
-      font-weight: 700;
-      color: #fff;
-      margin: 0 0 10px;
-    }
-
-    @media (max-width: 600px) {
-      .two-col { grid-template-columns: 1fr; }
-      h1 { font-size: 34px; }
-    }
-
-    .btn-contact {
-      display: inline-block;
-      margin-top: 48px;
-      padding: 14px 40px;
-      background: #FFC107;
-      color: #111;
-      font-size: 16px;
-      font-weight: 700;
-      text-decoration: none;
-      border-radius: 8px;
-      letter-spacing: 0.5px;
-      transition: background 0.2s;
-    }
-
-    .btn-contact:hover { background: #e6ad00; }
-
-    .links {
-      margin-top: 20px;
-    }
-
-    .links a {
-      color: #888;
-      text-decoration: none;
-      margin: 0 10px;
-      font-size: 15px;
-    }
-
-    .links a:hover { color: #fff; }
-  </style>
+  <link rel="icon" href="assets/beyond-chip.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css?v=tv3">
 </head>
 <body>
-  <div class="container">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <h1>Beyond<span>Reel</span></h1>
-    <p class="subtitle">AI Video Portfolio by Shai Rodogovsky</p>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="logo" href="#top" aria-label="Beyond Reel home">
+        <img class="logo-full" src="assets/beyond-full-logo.png" alt="" width="72" height="72">
+        <span class="logo-text">
+          <span class="logo-word" aria-hidden="true">BEY<span class="logo-o"><img src="assets/beyond-chip.png" alt="" width="28" height="28"></span>ND</span>
+          <span class="logo-reel" aria-hidden="true">REEL</span>
+        </span>
+        <span class="visually-hidden">Beyond Reel</span>
+      </a>
 
-    <!-- Main showreel -->
-    <div class="video-wrap" id="main-wrap" style="cursor:pointer;" onclick="playMain()">
-      <video id="main-thumb" muted playsinline preload="metadata"
-        style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;">
-        <source src="https://res.cloudinary.com/dwibe3rjs/video/upload/Reel_Cut_01_rgqob6.mp4" type="video/mp4">
-      </video>
-      <div id="main-play" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-        width:64px;height:64px;background:rgba(0,0,0,0.6);border-radius:50%;
-        display:flex;align-items:center;justify-content:center;pointer-events:none;">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><polygon points="6,3 20,12 6,21"/></svg>
-      </div>
-      <iframe id="main-iframe" style="display:none;"
-        src=""
-        data-src="https://player.cloudinary.com/embed/?cloud_name=dwibe3rjs&public_id=Reel_Cut_01_rgqob6&autoplay=true"
-        allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-        allowfullscreen>
-      </iframe>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#about">about</a></li>
+          <li><button type="button" data-open-book="cutting">the cutting edge</button></li>
+          <li><button type="button" data-open-book="blink">in the blink of ai</button></li>
+          <li><a href="#contact">contact</a></li>
+        </ul>
+        <div class="nav-social">
+          <a href="https://www.linkedin.com/in/shai-rodogovsky-5844001a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+          <a href="https://www.imdb.com/name/nm2347980/" target="_blank" rel="noopener noreferrer" aria-label="IMDb">imdb</a>
+        </div>
+      </nav>
     </div>
-    <script>
-      var mainThumb = document.getElementById('main-thumb');
-      mainThumb.addEventListener('loadedmetadata', function() {
-        mainThumb.currentTime = 19;
-      });
+  </header>
 
-      function playMain() {
-        var wrap = document.getElementById('main-wrap');
-        var iframe = document.getElementById('main-iframe');
-        var thumb = document.getElementById('main-thumb');
-        var play = document.getElementById('main-play');
-        iframe.src = iframe.dataset.src;
-        iframe.style.display = 'block';
-        thumb.style.display = 'none';
-        play.style.display = 'none';
-        wrap.style.cursor = 'default';
-        wrap.onclick = null;
-      }
-    </script>
+  <main id="main">
+    <section class="hero" id="top" aria-label="Introduction">
+      <div class="hero-photo-field" aria-hidden="true">
+        <img src="assets/cinema-atmosphere.jpg" alt="" width="1600" height="900" decoding="async">
+      </div>
+      <div class="hero-atmosphere" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
 
-    <div class="two-col" style="margin-top: 40px;">
-      <div class="video-card">
-        <h3>AI ad for base 360</h3>
-        <div class="video-wrap">
-          <iframe
-            src="https://player.cloudinary.com/embed/?cloud_name=dwibe3rjs&public_id=base360_commercial_dzjany"
-            allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-            allowfullscreen>
-          </iframe>
+      <div class="hero-stage">
+        <p class="hero-brand">Beyond Reel</p>
+        <h1 class="hero-name">Shai Rodogovsky</h1>
+        <p class="hero-lead">Shai Rodogovsky — A Service provider of Visions</p>
+
+        <div class="hero-shelf" aria-label="Portfolio books">
+          <button class="shelf-book shelf-book--cutting" type="button" data-open-book="cutting" aria-haspopup="dialog" aria-controls="book-portfolio" aria-label="Open The Cutting Edge">
+            <span class="shelf-book-3d" aria-hidden="true">
+              <span class="shelf-spine"></span>
+              <span class="shelf-pages"></span>
+              <span class="shelf-cover">
+                <img src="assets/cutting-face.jpg?v=7" alt="" width="900" height="1200">
+              </span>
+            </span>
+            <span class="shelf-book-cta">Switch on · The Cutting Edge →</span>
+          </button>
+
+          <button class="shelf-book shelf-book--blink shelf-book--tilt" type="button" data-open-book="blink" aria-haspopup="dialog" aria-controls="book-portfolio" aria-label="Open In the Blink of AI">
+            <span class="shelf-book-3d" aria-hidden="true">
+              <span class="shelf-spine shelf-spine--blink"></span>
+              <span class="shelf-pages"></span>
+              <span class="shelf-cover">
+                <img src="assets/blink-face.jpg?v=7" alt="" width="900" height="1200">
+              </span>
+            </span>
+            <span class="shelf-book-cta">Open · In the Blink of AI →</span>
+          </button>
         </div>
       </div>
 
-      <div class="video-card">
-        <h3>YouTube CEO video for Crypto Banter</h3>
-        <div class="video-wrap">
-          <iframe
-            src="https://player.cloudinary.com/embed/?cloud_name=dwibe3rjs&public_id=shai_ceo_intro_xbvf9b"
-            allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-            allowfullscreen>
-          </iframe>
+      <p class="hero-meta">Shai Rodogovsky · London</p>
+    </section>
+
+    <div class="title-marquee" aria-hidden="true">
+      <div class="marquee">
+        <div class="marquee-track">
+          <span>Wheeler Dealers</span><span>Dogs Behaving (Very) Badly</span><span>Escape to the Château</span><span>The Accused</span><span>Lighthouses</span><span>Marigold Hotel</span><span>Impossible Railways</span><span>Unearthed</span><span>Showreel</span><span>Base360</span><span>Crypto Banter</span><span>Beyond Automation</span>
+          <span>Wheeler Dealers</span><span>Dogs Behaving (Very) Badly</span><span>Escape to the Château</span><span>The Accused</span><span>Lighthouses</span><span>Marigold Hotel</span><span>Impossible Railways</span><span>Unearthed</span><span>Showreel</span><span>Base360</span><span>Crypto Banter</span><span>Beyond Automation</span>
         </div>
       </div>
     </div>
 
-    <!-- Contact -->
-    <a class="btn-contact" href="mailto:beyondreelai@gmail.com">Contact Us</a>
+    <div class="book-portfolio" id="book-portfolio" data-catalog="blink" hidden role="dialog" aria-modal="true" aria-labelledby="book-title">
+      <div class="book-backdrop" data-close-book tabindex="-1"></div>
+      <div class="book-shell">
+        <button class="book-close" type="button" data-close-book aria-label="Close book">×</button>
 
-    <div class="links">
-      <a href="mailto:beyondreelai@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/shai-rodogovsky-5844001a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://www.thetalentmanager.com/talent/31375/shai-rodogovsky" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        <div class="book-stage" id="book-stage" data-view="index">
+          <div class="flip-volume" id="book-volume">
+            <div class="flip-spine" aria-hidden="true"></div>
+            <div class="flip-stack" aria-hidden="true"></div>
+            <div class="flip-cover-edge" aria-hidden="true"></div>
+
+            <section class="book-index" id="book-index" hidden aria-label="Contents">
+              <div class="book-index-page">
+                <p class="book-contents-label">Contents</p>
+                <p class="book-kicker" id="book-kicker">Portfolio</p>
+                <h2 id="book-title">In the Blink of AI</h2>
+                <p class="book-sub" id="book-sub">AI film and automation · a nod to Walter Murch</p>
+                <ol class="book-index-list" id="book-index-list"></ol>
+                <button class="book-start" type="button" data-book-start>Turn the page →</button>
+              </div>
+            </section>
+
+            <section class="tv-view" id="tv-view" hidden aria-label="Television portfolio">
+              <div class="tv-main">
+                <div class="tv-set">
+                  <div class="tv-bezel">
+                    <div class="tv-screen" id="tv-screen">
+                      <div class="tv-media" id="tv-player"></div>
+                      <div class="tv-static" id="tv-static" aria-hidden="true"></div>
+                      <div class="tv-bug" id="tv-bug" aria-hidden="true">CH 01</div>
+                      <div class="tv-guide" id="tv-guide" hidden>
+                        <div class="tv-guide-head">
+                          <span>Channel guide</span>
+                          <button type="button" class="tv-guide-close" data-tv-guide aria-label="Close channel guide">×</button>
+                        </div>
+                        <div class="tv-guide-grid" id="tv-guide-grid"></div>
+                      </div>
+                    </div>
+                    <div class="tv-brand" aria-hidden="true">
+                      <span>BEYOND · THE CUTTING EDGE</span>
+                      <span class="tv-led"></span>
+                    </div>
+                  </div>
+                  <div class="tv-stand" aria-hidden="true"></div>
+                </div>
+                <div class="tv-info">
+                  <p class="tv-kicker" id="tv-kicker"></p>
+                  <h3 id="tv-title"></h3>
+                  <p class="tv-synopsis" id="tv-synopsis"></p>
+                  <p class="tv-meta" id="tv-meta"></p>
+                  <p class="tv-credit" id="tv-credit"></p>
+                </div>
+              </div>
+              <div class="tv-remote" aria-label="TV remote">
+                <p class="tv-remote-label">Remote</p>
+                <button type="button" class="tv-btn tv-btn--guide" data-tv-guide>Guide</button>
+                <div class="tv-ch-display" aria-live="polite"><span>CH</span><strong id="tv-ch-num">01</strong></div>
+                <button type="button" class="tv-btn tv-btn--ch" data-tv-prev aria-label="Previous channel">CH −</button>
+                <button type="button" class="tv-btn tv-btn--ch" data-tv-next aria-label="Next channel">CH +</button>
+                <p class="tv-now" id="tv-now"></p>
+                <p class="tv-hint">Click the screen for CH + · ↑ ↓ also switch</p>
+              </div>
+            </section>
+
+            <section class="book-flip" id="book-flip" aria-label="Flip through pages">
+              <div class="flip-viewport" id="flip-viewport">
+                <div class="flip-under" id="flip-under" aria-hidden="true">
+                  <div class="flip-paper flip-paper--under">
+                    <div class="flip-media" id="book-under-player"></div>
+                    <div class="flip-caption">
+                      <p class="book-page-kicker" id="book-under-kicker"></p>
+                      <h3 id="book-under-title"></h3>
+                      <p class="book-page-synopsis" id="book-under-synopsis"></p>
+                      <p id="book-under-meta"></p>
+                      <p class="book-page-credit" id="book-under-credit"></p>
+                    </div>
+                  </div>
+                </div>
+                <article class="flip-leaf" id="flip-leaf">
+                  <div class="flip-face flip-face--front">
+                    <div class="flip-paper">
+                      <div class="flip-media" id="book-player"></div>
+                      <div class="flip-caption">
+                        <p class="book-page-kicker" id="book-page-kicker"></p>
+                        <h3 id="book-page-title"></h3>
+                        <p class="book-page-synopsis" id="book-page-synopsis"></p>
+                        <p id="book-page-meta"></p>
+                        <p class="book-page-credit" id="book-page-credit"></p>
+                      </div>
+                      <span class="book-folio" id="book-page-count">1</span>
+                    </div>
+                  </div>
+                  <div class="flip-face flip-face--back" aria-hidden="true">
+                    <div class="flip-paper flip-paper--back"></div>
+                  </div>
+                  <div class="flip-leaf-shade" aria-hidden="true"></div>
+                </article>
+                <div class="flip-sheet-shade" aria-hidden="true"></div>
+              </div>
+              <button type="button" class="book-arrow book-arrow--prev" data-book-prev aria-label="Previous page">‹</button>
+              <button type="button" class="book-arrow book-arrow--next" data-book-next aria-label="Next page">›</button>
+              <div class="book-onpage-bar" id="book-controls">
+                <button type="button" class="book-nav" data-book-index-view>Contents</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
     </div>
 
-  </div>
+    <section class="section section--paper about" id="about">
+      <div class="section-inner about-grid">
+        <div class="about-portrait">
+          <img src="assets/shai-portrait.jpg" alt="Shai Rodogovsky" width="900" height="900" loading="lazy">
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">Profile</p>
+          <h2 class="section-title">About</h2>
+          <p>Ever since I can remember, I have always been curious about one question: how culture gets made. At five that meant asking my father to open the back of the television so I could see behind the picture. At the theatre it meant watching how the lighting and the costumes told the story. As a teenager it meant understanding radio by opening a pirate station with two friends, and at seventeen I saw the light when I bought a cut-to-cut machine and started making videos. I wanted to tell the story.</p>
+          <p>Film school in Tel Aviv sharpened the instinct. During my studies I cut over fifty short films, some of which went to festivals including Cannes and Venice, and one was a finalist at the Student Academy Awards. During those years I was lucky enough to meet Professor Judd Ne'eman, a scholar of war cinema. At first I was one of his assistants on his feature, where his editor was not at home with computers and I spent the edit as her hands on the keyboard. Later Judd asked me to cut and co-write a documentary with him. He taught me that a film's pace is not twenty-five frames per second but a thousand compromises per minute, a lesson I cherish to this day.</p>
+          <p>I moved to London at the beginning of 2009 and have cut documentaries and factual entertainment ever since, for the BBC, Channel 4, Channel 5, Paramount, The Guardian and others.</p>
+          <p>Generative AI is a second working life now. I test models as they land, build production and automation tools, and am completing an MA in Artificial Intelligence and Digital Transformation at Southampton.</p>
+          <p>Just like when I was five, behind the picture is still where I want to be. Life is beyond reel. Stay in touch.</p>
+        </div>
+        <dl class="about-facts">
+          <div>
+            <dt>Based in</dt>
+            <dd>Richmond, London</dd>
+          </div>
+          <div>
+            <dt>London since</dt>
+            <dd>2009</dd>
+          </div>
+          <div>
+            <dt>Studying</dt>
+            <dd>MA, AI and Digital Transformation, Southampton</dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>English, Hebrew</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section-inner">
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2 class="section-title contact-line">Let's make something.</h2>
+            <p class="contact-email">
+              <a href="mailto:beyondreelai@gmail.com">beyondreelai@gmail.com</a>
+            </p>
+            <p class="contact-links">
+              <a href="https://www.linkedin.com/in/shai-rodogovsky-5844001a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://www.imdb.com/name/nm2347980/" target="_blank" rel="noopener noreferrer">IMDb</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://www.thetalentmanager.com/talent/31375/shai-rodogovsky" target="_blank" rel="noopener noreferrer">The Talent Manager</a>
+            </p>
+          </div>
+          <a class="button" href="mailto:beyondreelai@gmail.com">Email Shai</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Shai Rodogovsky · Rodofilms Ltd</p>
+  </footer>
+
+  <script src="assets/js/site.js?v=tv3" defer></script>
 </body>
 </html>

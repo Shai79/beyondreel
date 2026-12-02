@@ -1,0 +1,229 @@
+{
+  "Wheeler Dealers World Tour": {
+    "ok": true,
+    "show": "Wheeler Dealers",
+    "note": "ep:13x4:BMW 2002 tii",
+    "aspect": 1.7777777777777777,
+    "file": "assets/thumbs/wheeler.jpg"
+  },
+  "Dogs Behaving (Very) Badly": {
+    "ok": true,
+    "show": "Dogs Behaving (Very) Badly",
+    "note": "ep:5x7:Episode 7",
+    "aspect": 1.4998125234345707,
+    "file": "assets/thumbs/dogs-real.jpg"
+  },
+  "Escape to the Ch\u00e2teau": {
+    "ok": true,
+    "show": "Escape to the Chateau",
+    "note": "background:NonexNone:background",
+    "aspect": 1.7777777777777777,
+    "file": "assets/thumbs/chateau-real.jpg"
+  },
+  "The Dog Hospital with Graeme Hall": {
+    "ok": true,
+    "show": "The Dog Hospital with Graeme Hall",
+    "note": "background:NonexNone:background",
+    "aspect": 1.5,
+    "file": "assets/thumbs/the-dog-hospital-with-graeme-hall.jpg"
+  },
+  "Million Pound Motorhomes": {
+    "ok": true,
+    "show": "Million Pound Motorhomes",
+    "note": "ep:1x1:Million Pound Mega Motorhomes",
+    "aspect": 1.7777777777777777,
+    "file": "assets/thumbs/million-pound-motorhomes.jpg"
+  },
+  "Dirty House Rescue: Queens of Clean": {
+    "ok": false,
+    "show": "Dirty House Rescue: Queens of Clean"
+  },
+  "The Real Marigold Hotel": {
+    "ok": true,
+    "show": "The Real Marigold Hotel",
+    "note": "ep:4x1:Episode 1",
+    "aspect": 1.7777777777777777,
+    "file": "assets/thumbs/the-real-marigold-hotel.jpg"
+  },
+  "The Great Hotel Escape": {
+    "ok": true,
+    "show": "The Great Hotel Escape",
+    "note": "banner:NonexNone:banner",
+    "aspect": 1.7777777777777777,
+    "file": "assets/thumbs/hotel-escape-real.jpg"
+  },
+  "Eating With My Ex": {
+    "ok": true,
+    "show": "Eating with My Ex",
+    "note": "ep:4x1:Episode 1",
+    "aspect": 1.7777777777777777,
+    "file": "assets/thumbs/eating-with-my-ex.jpg"
+  },
+  "Sarah Beeny's Renovate Don't Relocate": {
+    "ok": true,
+    "show": "Sarah Beeny's Renovate Don't Relocate",
+    "note": "background:NonexNone:background",
+    "aspect": 1.7777777777777777,
+    "file": "assets/thumbs/sarah-beeny-s-renovate-don-t-relocate.jpg"
+  },
+  "John Torode's Middle East": {
+    "ok": true,
+    "show": "John Torode's Middle East",
+    "note": "poster",
+    "aspect": 0.7239583333333334,
+    "file": "assets/thumbs/john-torode-s-middle-east.jpg"
+  },
+  "Britain's Most Historic Hotels": {
+    "ok": false
+  },
+  "Coast vs Country": {
+    "ok": true,
+    "show": "Coast vs Country",
+    "note": "background:NonexNone:background",
+    "aspect": 1.7777777777777777,
+    "file": "assets/thumbs/coast-vs-country.jpg"
+  },
+  "A Place in the Sun": {
+    "ok": true,
+    "show": "A Place in the Sun",
+    "note": "ep:2023x52:Haute-Vienne, France",
+    "aspect": 1.3333333333333333,
+    "file": "assets/thumbs/a-place-in-the-sun.jpg"
+  },
+  "Escape to the Continent": {
+    "ok": true,
+    "show": "Escape to the Continent",
+    "note": "poster",
+    "aspect": 0.68,
+    "file": "assets/thumbs/escape-to-the-continent.jpg"
+  },
+  "Escape to the Country": {
+    "ok": true,
+    "show": "Escape to the Country",
+    "note": "ep:25x1:The Highlands",
+    "aspect": 1.7777777777777777,
+    "file": "assets/thumbs/escape-to-the-country.jpg"
+  },
+  "Don't Get Done Get Dom": {
+    "ok": false
+  },
+  "Heir Hunters": {
+    "ok": true,
+    "show": "Heir Hunters",
+    "note": "poster",
+    "aspect": 0.6666666666666666,
+    "file": "assets/thumbs/heir-hunters.jpg"
+  },
+  "My Big Fat Gypsy Wedding": {
+    "ok": true,
+    "show": "Big Fat Gypsy Weddings",
+    "note": "poster",
+    "aspect": 0.68,
+    "file": "assets/thumbs/my-big-fat-gypsy-wedding.jpg"
+  },
+  "The Accused": {
+    "ok": true,
+    "show": "The Accused: Beyond Reasonable Doubt?",
+    "note": "background:NonexNone:background",
+    "aspect": 1.7777777777777777,
+    "file": "assets/thumbs/the-accused.jpg"
+  },
+  "Ten Steps To Disaster": {
+    "ok": true,
+    "show": "Ten Steps to Disaster",
+    "note": "background:NonexNone:background",
+    "aspect": 1.7777777777777777,
+    "file": "assets/thumbs/ten-steps-to-disaster.jpg"
+  },
+  "Walking Wartime Britain": {
+    "ok": true,
+    "show": "Walking Wartime Britain",
+    "note": "background:NonexNone:background",
+    "aspect": 1.7777777777777777,
+    "file": "assets/thumbs/walking-wartime-britain.jpg"
+  },
+  "Unearthed": {
+    "ok": true,
+    "show": "Unearthed",
+    "note": "background:NonexNone:background",
+    "aspect": 1.7777777777777777,
+    "file": "assets/thumbs/unearthed.jpg"
+  },
+  "How Britain Won WW2": {
+    "ok": true,
+    "show": "How Britain Won WW2",
+    "note": "background:NonexNone:background",
+    "aspect": 1.7777777777777777,
+    "file": "assets/thumbs/how-britain-won-ww2.jpg"
+  },
+  "Dambusters": {
+    "ok": false
+  },
+  "10 Ways The Victorians Changed Britain": {
+    "ok": false
+  },
+  "The Secret Life of Lighthouses": {
+    "ok": true,
+    "show": "The Secret Life of Lighthouses",
+    "note": "poster",
+    "aspect": 0.68,
+    "file": "assets/thumbs/the-secret-life-of-lighthouses.jpg"
+  },
+  "Around the World by Train with Sir Tony Robinson": {
+    "ok": true,
+    "show": "Around the World by Train with Tony Robinson",
+    "note": "ep:1x2:India & Burma",
+    "aspect": 1.6587677725118484,
+    "file": "assets/thumbs/around-the-world-by-train-with-sir-tony-robinson.jpg"
+  },
+  "Rich House Poor House": {
+    "ok": false
+  },
+  "The Unshockable Dr Ronx": {
+    "ok": false
+  },
+  "The Planes That Built Britain": {
+    "ok": false
+  },
+  "Vegas 24/7": {
+    "ok": true,
+    "show": "Vegas 24/7",
+    "note": "poster",
+    "aspect": 0.66625,
+    "file": "assets/thumbs/vegas-24-7.jpg"
+  },
+  "20 Kids and Counting": {
+    "ok": false
+  },
+  "Impossible Railways": {
+    "ok": true,
+    "show": "Impossible Railways",
+    "note": "poster",
+    "aspect": 0.6666666666666666,
+    "file": "assets/thumbs/impossible-railways.jpg"
+  },
+  "Walking Britain's Lost Railway Lines": {
+    "ok": true,
+    "show": "Walking Britain's Lost Railways",
+    "note": "background:NonexNone:background",
+    "aspect": 1.7777777777777777,
+    "file": "assets/thumbs/walking-britain-s-lost-railway-lines.jpg"
+  },
+  "Building Britain's Canals": {
+    "ok": true,
+    "show": "Building Britain's Canals",
+    "note": "poster",
+    "aspect": 0.7150837988826816,
+    "file": "assets/thumbs/building-britain-s-canals.jpg"
+  },
+  "Great American Railway Journeys": {
+    "ok": false
+  },
+  "Great British Railway Journeys": {
+    "ok": true,
+    "show": "Great British Railway Journeys",
+    "note": "ep:1x1:Liverpool to Eccles",
+    "aspect": 1.7777777777777777,
+    "file": "assets/thumbs/great-british-railway-journeys.jpg"
+  }
+}

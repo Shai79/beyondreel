@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200" role="img" aria-label="Split portrait placeholder">
+  <defs>
+    <linearGradient id="left" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4b5563"/>
+      <stop offset="100%" stop-color="#1f2937"/>
+    </linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4a63"/>
+      <stop offset="100%" stop-color="#172033"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="36%" r="40%">
+      <stop offset="0%" stop-color="#d7dee8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#111827" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="450" height="1200" fill="url(#left)"/>
+  <rect x="450" width="450" height="1200" fill="url(#right)"/>
+  <ellipse cx="450" cy="420" rx="210" ry="250" fill="url(#glow)"/>
+  <path d="M220 1200 C260 840 330 740 450 720 C570 740 640 840 680 1200 Z" fill="#111827" opacity="0.9"/>
+  <g fill="none" stroke="#c9a24a" stroke-opacity="0.18" stroke-width="1">
+    <path d="M450 80 H860"/><path d="M450 140 H860"/><path d="M450 200 H860"/>
+    <path d="M450 260 H860"/><path d="M450 320 H860"/><path d="M450 380 H860"/>
+    <path d="M450 440 H860"/><path d="M450 500 H860"/><path d="M450 560 H860"/>
+  </g>
+  <line x1="450" y1="0" x2="450" y2="1200" stroke="#e8c56a" stroke-width="3"/>
+  <text x="225" y="1120" text-anchor="middle" fill="#e8f2ff" fill-opacity="0.55" font-family="Arial, sans-serif" font-size="20" letter-spacing="4">FILM</text>
+  <text x="675" y="1120" text-anchor="middle" fill="#e8c56a" fill-opacity="0.7" font-family="ui-monospace, monospace" font-size="18" letter-spacing="2">&lt;AI&gt;</text>
+</svg>

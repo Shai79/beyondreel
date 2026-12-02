@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="466" height="700" viewBox="0 0 466 700">
+  <defs>
+    <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#140e09"/>
+      <stop offset="40%" stop-color="#2a1a10"/>
+      <stop offset="100%" stop-color="#3d2414"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#080604"/>
+      <stop offset="100%" stop-color="#1c120b"/>
+    </linearGradient>
+    <pattern id="perf" width="18" height="28" patternUnits="userSpaceOnUse">
+      <rect x="5" y="6" width="8" height="16" rx="2" fill="#0a0705" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect width="466" height="700" rx="6" fill="url(#leather)"/>
+  <rect x="0" y="0" width="34" height="700" fill="url(#spine)"/>
+  <rect x="34" y="0" width="16" height="700" fill="url(#perf)"/>
+  <rect x="64" y="52" width="348" height="596" fill="none" stroke="#d4b56a" stroke-opacity="0.65" stroke-width="1.25"/>
+  <rect x="76" y="64" width="324" height="572" fill="none" stroke="#d4b56a" stroke-opacity="0.28" stroke-width="0.75"/>
+  <text x="250" y="180" text-anchor="middle" fill="#d4b56a" font-family="Georgia, 'Times New Roman', serif" font-size="15" letter-spacing="7">SHAI RODOGOVSKY</text>
+  <text x="250" y="290" text-anchor="middle" fill="#f7efdf" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700">The Cutting</text>
+  <text x="250" y="342" text-anchor="middle" fill="#f7efdf" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700">Edge</text>
+  <line x1="168" y1="378" x2="332" y2="378" stroke="#d4b56a" stroke-opacity="0.75" stroke-width="1"/>
+  <text x="250" y="430" text-anchor="middle" fill="#cbb892" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-style="italic">Editing portfolio · 2009–</text>
+  <g fill="#d4b56a" opacity="0.55">
+    <rect x="198" y="520" width="22" height="14" rx="1"/>
+    <rect x="226" y="520" width="22" height="14" rx="1"/>
+    <rect x="254" y="520" width="22" height="14" rx="1"/>
+  </g>
+  <text x="250" y="575" text-anchor="middle" fill="#9d8860" font-family="Georgia, 'Times New Roman', serif" font-size="12" letter-spacing="4">CINEMA · DOCUMENTARY</text>
+</svg>
