@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shai Rodogovsky | Editor and AI Filmmaker</title>
   <meta name="description" content="Shai Rodogovsky, editor and AI filmmaker. Fifteen years cutting documentary for the BBC, Channel 4, Channel 5 and Discovery. Films made where no camera went, and the tools that make them.">
-  <meta name="theme-color" content="#07111f">
+  <meta name="theme-color" content="#f3ecdc">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://beyondreel.ai/">
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=books35">
+  <link rel="stylesheet" href="assets/css/site.css?v=books36">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,68 +35,72 @@
       </button>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <ul>
-          <li><a href="#about">about</a></li>
-          <li><button type="button" data-open-book="cutting">the cutting edge</button></li>
-          <li><button type="button" data-open-book="blink">in the blink of ai</button></li>
-          <li><a href="#contact">contact</a></li>
+        <ul class="nav-group">
+          <li><button type="button" data-open-book="cutting">TV Portfolio</button></li>
+          <li><button type="button" data-open-book="blink">AI Work</button></li>
         </ul>
-        <div class="nav-social">
-          <a href="https://www.linkedin.com/in/shai-rodogovsky-5844001a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
-          <a href="https://www.imdb.com/name/nm2347980/" target="_blank" rel="noopener noreferrer" aria-label="IMDb">imdb</a>
-        </div>
+        <a class="nav-avatar" href="#top" aria-label="Shai Rodogovsky — back to top">
+          <img src="assets/shai-portrait.jpg" alt="" width="900" height="900">
+        </a>
+        <ul class="nav-group">
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" id="top" aria-label="Introduction">
-      <div class="hero-photo-field" aria-hidden="true">
-        <img src="assets/cinema-collage.jpg" alt="" width="1024" height="576" decoding="async">
-      </div>
-      <div class="hero-atmosphere" aria-hidden="true"></div>
-      <div class="hero-grain" aria-hidden="true"></div>
-
-      <div class="hero-stage">
-        <h1 class="visually-hidden">Shai Rodogovsky — Beyond Reel</h1>
-
-        <img class="hero-banner" src="assets/header-banner.jpg" alt="TV and AI — Shai Rodogovsky, a service provider of visions" width="1024" height="327">
-
-        <div class="hero-shelf" aria-label="Portfolio books">
-          <button class="shelf-book shelf-book--cutting" type="button" data-open-book="cutting" aria-haspopup="dialog" aria-controls="book-portfolio" aria-label="Open The Cutting Edge">
-            <span class="shelf-book-3d" aria-hidden="true">
-              <span class="shelf-spine"></span>
-              <span class="shelf-pages"></span>
-              <span class="shelf-cover">
-                <img src="assets/cutting-face.jpg?v=8" alt="" width="900" height="1200">
-              </span>
-            </span>
-            <span class="shelf-book-cta">Open · The Cutting Edge →</span>
-          </button>
-
-          <button class="shelf-book shelf-book--blink shelf-book--tilt" type="button" data-open-book="blink" aria-haspopup="dialog" aria-controls="book-portfolio" aria-label="Open In the Blink of AI">
-            <span class="shelf-book-3d" aria-hidden="true">
-              <span class="shelf-spine shelf-spine--blink"></span>
-              <span class="shelf-pages"></span>
-              <span class="shelf-cover">
-                <img src="assets/blink-face.jpg?v=8" alt="" width="900" height="1200">
-              </span>
-            </span>
-            <span class="shelf-book-cta">Open · In the Blink of AI →</span>
-          </button>
-        </div>
+    <section class="p-hero" id="top" aria-label="Introduction">
+      <div class="p-panel p-hero-panel">
+        <h1>Two crafts. One narrative eye.</h1>
+        <p class="p-hero-sub">Shai Rodogovsky <span aria-hidden="true">·</span> Film &amp; TV Editor <span aria-hidden="true">·</span> AI Automation</p>
       </div>
 
+      <div class="spread" role="group" aria-label="Portfolios — one book, two crafts">
+        <article class="spread-page spread-page--tv">
+          <button class="spread-media" type="button" data-open-book="cutting" aria-haspopup="dialog" aria-controls="book-portfolio" aria-label="Open The Cutting Edge portfolio">
+            <img src="assets/vintage-tv.png" alt="Vintage television set" width="966" height="852">
+          </button>
+          <h2>The Cutting Edge</h2>
+          <p class="spread-kicker">Factual television &amp; documentary film</p>
+          <ul class="spread-credits spread-credits--cols">
+            <li>Wheeler Dealers World Tour</li>
+            <li>Dogs Behaving (Very) Badly</li>
+            <li>Escape to the Château</li>
+            <li>The Accused</li>
+            <li>British Planes That Won the War</li>
+            <li>Dambusters</li>
+            <li>Great British Railway Journeys</li>
+            <li>Heathrow 13 · Guardian Docs</li>
+            <li>This Changes Everything</li>
+            <li>A Place in the Sun</li>
+            <li>My Big Fat Gypsy Wedding</li>
+            <li>Fifty-five Shorts · Cannes, Venice</li>
+          </ul>
+          <button class="spread-open" type="button" data-open-book="cutting" aria-haspopup="dialog" aria-controls="book-portfolio">Open the portfolio — 45 credits →</button>
+        </article>
+
+        <article class="spread-page spread-page--ai">
+          <button class="spread-media" type="button" data-open-book="blink" aria-haspopup="dialog" aria-controls="book-portfolio" aria-label="Open In the Blink of AI portfolio">
+            <img src="assets/future-ai.jpg" alt="Futuristic computer screen with film imagery" width="589" height="541">
+          </button>
+          <h2>In the Blink of AI</h2>
+          <p class="spread-kicker">AI film &amp; post-production automation</p>
+          <ul class="spread-credits spread-credits--cols">
+            <li>Showreel</li>
+            <li>Base360</li>
+            <li>Crypto Banter</li>
+            <li>Leib Hauptmann</li>
+            <li>Beyond Automation</li>
+            <li>One Tool a Day</li>
+            <li>Reception</li>
+            <li>The Bench</li>
+          </ul>
+          <button class="spread-open" type="button" data-open-book="blink" aria-haspopup="dialog" aria-controls="book-portfolio">Open the portfolio →</button>
+        </article>
+      </div>
     </section>
-
-    <div class="title-marquee" aria-hidden="true">
-      <div class="marquee">
-        <div class="marquee-track">
-          <span>Wheeler Dealers</span><span>Dogs Behaving (Very) Badly</span><span>Escape to the Château</span><span>The Accused</span><span>Lighthouses</span><span>Marigold Hotel</span><span>Impossible Railways</span><span>Unearthed</span><span>Showreel</span><span>Base360</span><span>Crypto Banter</span><span>Beyond Automation</span>
-          <span>Wheeler Dealers</span><span>Dogs Behaving (Very) Badly</span><span>Escape to the Château</span><span>The Accused</span><span>Lighthouses</span><span>Marigold Hotel</span><span>Impossible Railways</span><span>Unearthed</span><span>Showreel</span><span>Base360</span><span>Crypto Banter</span><span>Beyond Automation</span>
-        </div>
-      </div>
-    </div>
 
     <div class="book-portfolio" id="book-portfolio" data-catalog="blink" hidden role="dialog" aria-modal="true" aria-labelledby="book-title">
       <div class="book-backdrop" data-close-book tabindex="-1"></div>
@@ -238,38 +242,45 @@
       </div>
     </div>
 
-    <section class="section section--paper about" id="about">
-      <div class="section-inner about-grid">
-        <div class="about-portrait">
+    <section class="p-about" id="about">
+      <div class="about-card">
+        <figure class="about-photo">
           <img src="assets/shai-portrait.jpg" alt="Shai Rodogovsky" width="900" height="900" loading="lazy">
+        </figure>
+        <div class="about-main">
+          <h2>Shai Rodogovsky — <span class="about-tagline">A Service Provider of Dreams</span></h2>
+          <p>Shai Rodogovsky is an editor, filmmaker, and post-production specialist with over twenty years of narrative and documentary craftsmanship. From prime-time factual television for the BBC, Channel 4, and Channel 5, to cutting-edge AI film and automation at Beyond Reel, his work bridges analogue cinema intuition and computational storytelling.</p>
+          <p>With over forty-five broadcast credits and fifty-five international festival shorts, he crafts tone, pace, and dramatic structure that connect deeply with audiences. At Beyond Reel, he develops post-production tools and generative workflows that empower editors, filmmakers, and studios worldwide.</p>
+          <p class="about-sign">Just like when I was five, behind the picture is still where I want to be. Life is beyond reel. Stay in touch.</p>
         </div>
-        <div class="about-copy">
-          <p class="eyebrow">Profile</p>
-          <h2 class="section-title">About</h2>
-          <p>Ever since I can remember, I have always been curious about one question: how culture gets made. At five that meant asking my father to open the back of the television so I could see behind the picture. At the theatre it meant watching how the lighting and the costumes told the story. As a teenager it meant understanding radio by opening a pirate station with two friends, and at seventeen I saw the light when I bought a cut-to-cut machine and started making videos. I wanted to tell the story.</p>
-          <p>Film school in Tel Aviv sharpened the instinct. During my studies I cut over fifty short films, some of which went to festivals including Cannes and Venice, and one was a finalist at the Student Academy Awards. During those years I was lucky enough to meet Professor Judd Ne'eman, a scholar of war cinema. At first I was one of his assistants on his feature, where his editor was not at home with computers and I spent the edit as her hands on the keyboard. Later Judd asked me to cut and co-write a documentary with him. He taught me that a film's pace is not twenty-five frames per second but a thousand compromises per minute, a lesson I cherish to this day.</p>
-          <p>I moved to London at the beginning of 2009 and have cut documentaries and factual entertainment ever since, for the BBC, Channel 4, Channel 5, Paramount, The Guardian and others.</p>
-          <p>Generative AI is a second working life now. I test models as they land, build production and automation tools, and am completing an MA in Artificial Intelligence and Digital Transformation at Southampton.</p>
-          <p>Just like when I was five, behind the picture is still where I want to be. Life is beyond reel. Stay in touch.</p>
-        </div>
-        <dl class="about-facts">
-          <div>
-            <dt>Based in</dt>
-            <dd>Richmond, London</dd>
+        <aside class="about-boxes">
+          <div class="fact-box">
+            <h3>Craftsmanship</h3>
+            <ul>
+              <li>45+ broadcast credits</li>
+              <li>Cannes &amp; Venice festivals</li>
+              <li>Student Academy Awards finalist</li>
+              <li>Fifty-five festival shorts</li>
+            </ul>
           </div>
-          <div>
-            <dt>London since</dt>
-            <dd>2009</dd>
+          <div class="fact-box">
+            <h3>Studies</h3>
+            <ul>
+              <li>MA in AI &amp; Digital Transformation</li>
+              <li>University of Southampton</li>
+              <li>Narrative &amp; computational film</li>
+            </ul>
           </div>
-          <div>
-            <dt>Studying</dt>
-            <dd>MA, AI and Digital Transformation, Southampton</dd>
+          <div class="fact-box">
+            <h3>Studio</h3>
+            <ul>
+              <li>Beyond Reel · Richmond, London</li>
+              <li>AI post-production automation</li>
+              <li>Workflow systems &amp; custom film tools</li>
+              <li>English · Hebrew</li>
+            </ul>
           </div>
-          <div>
-            <dt>Languages</dt>
-            <dd>English, Hebrew</dd>
-          </div>
-        </dl>
+        </aside>
       </div>
     </section>
 
@@ -300,6 +311,6 @@
     <p>© 2026 Shai Rodogovsky · Rodofilms Ltd</p>
   </footer>
 
-  <script src="assets/js/site.js?v=books35" defer></script>
+  <script src="assets/js/site.js?v=books36" defer></script>
 </body>
 </html>
