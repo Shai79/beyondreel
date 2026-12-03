@@ -5096,3 +5096,16 @@ button.door {
 .book-index-divider-btn:focus-visible {
   text-decoration: underline;
 }
+
+/* Trial: film-collage hero background */
+.hero-photo-field img {
+  opacity: 0.62;
+  object-position: center 45%;
+  filter: saturate(0.95) contrast(1.03);
+}
+
+.hero-atmosphere {
+  background:
+    linear-gradient(180deg, rgba(7, 17, 31, 0.42) 0%, rgba(7, 17, 31, 0.2) 35%, rgba(7, 17, 31, 0.72) 100%),
+    radial-gradient(ellipse 60% 50% at 50% 35%, rgba(201, 162, 74, 0.14), transparent 70%);
+}
