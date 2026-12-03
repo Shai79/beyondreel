@@ -5047,3 +5047,8 @@ button.door {
 .hero-banner {
   width: min(900px, 96%);
 }
+
+/* Space between header banner and the books */
+.hero-shelf {
+  margin-top: calc(clamp(1.2rem, 3.5vh, 2.2rem) + 50px);
+}
