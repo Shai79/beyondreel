@@ -5926,9 +5926,35 @@ body {
   font-size: clamp(0.68rem, 2.3cqw, 0.9rem);
 }
 
-.tv-caption.is-title-in-art .tv-kicker,
 .tv-caption.is-title-in-art h3 {
   display: none;
+}
+
+/* The Guardian wordmark rides in the corner of the Guardian Docs stills. */
+.book-still .guardian-badge {
+  position: absolute;
+  top: 4%;
+  left: 3%;
+  z-index: 3;
+  width: min(34%, 10rem);
+  padding: 0.45em 0.65em;
+  background: #fff;
+  border-radius: 3px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  line-height: 0;
+}
+
+.book-still .guardian-badge img,
+.tv-set .tv-screen .tv-media .book-still .guardian-badge img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  object-fit: fill;
 }
 
 @media (max-width: 640px) {

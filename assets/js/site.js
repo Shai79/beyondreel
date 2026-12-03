@@ -79,7 +79,10 @@
               year: "2022–23",
               credit: "Exec Producers: Mark Dolan, James Buchanan, Eamon Hardy",
               meta: "Brinkworth · A&E / Paramount · 2022–23",
-              image: "assets/thumbs/the-accused.jpg"
+              image: "assets/thumbs/the-accused.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "720 / 405"
             },
             {
               title: "Ten Steps To Disaster",
@@ -89,7 +92,10 @@
               year: "2022",
               credit: "Exec Producers: Alex Revil, Andra Heritage",
               meta: "Blink Films · Smithsonian · 2022",
-              image: "assets/thumbs/ten-steps-to-disaster.jpg"
+              image: "assets/thumbs/ten-steps-to-disaster.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "2560 / 1440"
             },
             {
               title: "Escape to the Château",
@@ -99,7 +105,10 @@
               year: "2024",
               credit: "Exec Producer: Richard Park",
               meta: "Spark Media · Channel 4 · 2024",
-              image: "assets/thumbs/chateau-real.jpg"
+              image: "assets/thumbs/chateau-real.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1024 / 576"
             },
             {
               title: "The Dog Hospital with Graeme Hall",
@@ -109,7 +118,10 @@
               year: "",
               credit: "Exec Producer: Tim Quicke",
               meta: "Avalon Media · Channel 5",
-              image: "assets/thumbs/the-dog-hospital-with-graeme-hall.jpg"
+              image: "assets/thumbs/the-dog-hospital-with-graeme-hall.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1024 / 576"
             },
             {
               title: "Million Pound Motorhomes",
@@ -120,6 +132,9 @@
               credit: "Exec Producers: Kate Drysdale, Will Stanford",
               meta: "RDF · Channel 5 · 2022",
               image: "assets/thumbs/million-pound-motorhomes.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "908 / 601",
               position: "center 72%"
             },
             {
@@ -142,7 +157,9 @@
               year: "2019",
               credit: "Producer / Director: Naomi Templeton",
               meta: "TwoFour Group · BBC · 2019",
-              image: "assets/thumbs/the-real-marigold-hotel.jpg"
+              image: "assets/thumbs/the-real-marigold-hotel.jpg",
+              captionBelow: true,
+              imageAspect: "1920 / 1080"
             },
             {
               title: "The Great Hotel Escape",
@@ -152,7 +169,10 @@
               year: "2018–19",
               credit: "Producer / Director: Michelle Heeley, Tom Dearden",
               meta: "Freeform Productions · Channel 4 · 2018–19",
-              image: "assets/thumbs/hotel-escape-real.jpg"
+              image: "assets/thumbs/hotel-escape-real.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1200 / 675"
             },
             {
               title: "Eating With My Ex",
@@ -162,7 +182,10 @@
               year: "2018",
               credit: "Producer / Director: Steven Wrigley",
               meta: "Thames TV · BBC Three · 2018",
-              image: "assets/thumbs/eating-with-my-ex.jpg"
+              image: "assets/thumbs/eating-with-my-ex.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "700 / 394"
             },
             {
               title: "Sarah Beeny's Renovate Don't Relocate",
@@ -173,6 +196,9 @@
               credit: "Producer / Director: Louise Young",
               meta: "Outline Productions · UKTV",
               image: "assets/thumbs/sarah-beeny-s-renovate-don-t-relocate.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1024 / 576",
               position: "center 70%"
             },
             {
@@ -183,7 +209,10 @@
               year: "2018",
               credit: "Producer / Director: Simon Grover",
               meta: "Blink Films · UKTV · 2018",
-              image: "assets/thumbs/john-torode-s-middle-east.jpg"
+              image: "assets/thumbs/john-torode-s-middle-east.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1024 / 768"
             },
             {
               title: "Coast vs Country",
@@ -193,7 +222,10 @@
               year: "2016–17",
               credit: "Producer / Director: Amy Gelber, Lizzie Gill",
               meta: "Freeform Productions · Channel 4 · 2016–17",
-              image: "assets/thumbs/coast-vs-country.jpg"
+              image: "assets/thumbs/coast-vs-country.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1024 / 537"
             },
             {
               title: "A Place in the Sun",
@@ -203,7 +235,10 @@
               year: "",
               credit: "Producer / Director: Amy Gelber",
               meta: "Freeform Productions · Channel 4",
-              image: "assets/thumbs/a-place-in-the-sun.jpg"
+              image: "assets/thumbs/a-place-in-the-sun.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "500 / 281"
             },
             {
               title: "Escape to the Country",
@@ -213,7 +248,10 @@
               year: "",
               credit: "Producer / Director: Emma Smith",
               meta: "Fremantle Media · BBC One / BBC Two",
-              image: "assets/thumbs/escape-to-the-country.jpg"
+              image: "assets/thumbs/escape-to-the-country.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "960 / 540"
             },
             {
               title: "My Big Fat Gypsy Wedding",
@@ -224,6 +262,9 @@
               credit: "Producer / Director: Cara Francome",
               meta: "Firecracker · Channel 4",
               image: "assets/thumbs/my-big-fat-gypsy-wedding.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "696 / 1024",
               position: "center 58%"
             },
           ]
@@ -239,7 +280,10 @@
               year: "2021",
               credit: "Exec Producer: Stephen Warburton",
               meta: "Rumpus Media · 5 Select · 2021",
-              image: "assets/thumbs/walking-wartime-britain.jpg"
+              image: "assets/thumbs/walking-wartime-britain.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1920 / 1080"
             },
             {
               title: "Unearthed",
@@ -249,7 +293,10 @@
               year: "2021",
               credit: "Exec Producer: Sam Mortimore",
               meta: "Windfall Films · Discovery / Science Channel · 2021",
-              image: "assets/thumbs/unearthed.jpg"
+              image: "assets/thumbs/unearthed.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1280 / 720"
             },
             {
               title: "How Britain Won WW2",
@@ -259,7 +306,9 @@
               year: "2020",
               credit: "Exec Producers: Bob Marsdan, Phil Stein",
               meta: "October Films · Channel 5 · 2020",
-              image: "assets/thumbs/how-britain-won-ww2.jpg"
+              image: "assets/thumbs/how-britain-won-ww2.jpg",
+              captionBelow: true,
+              imageAspect: "1920 / 1080"
             },
             {
               title: "Dambusters",
@@ -269,7 +318,10 @@
               year: "2020",
               credit: "Producer / Director: Mark Dolan",
               meta: "October Films · Channel 5 · 2020",
-              image: "assets/thumbs/dambusters.jpg"
+              image: "assets/thumbs/dambusters.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1024 / 768"
             },
             {
               title: "10 Ways The Victorians Changed Britain",
@@ -279,7 +331,9 @@
               year: "2020",
               credit: "Producer / Director: Neil Breakwell, Charlie Clayton",
               meta: "October Films · Channel 5 · 2020",
-              image: "assets/thumbs/10-ways-the-victorians-changed-britain.jpg"
+              image: "assets/thumbs/10-ways-the-victorians-changed-britain.jpg",
+              captionBelow: true,
+              imageAspect: "1280 / 720"
             },
             {
               title: "The Secret Life of Lighthouses",
@@ -289,7 +343,10 @@
               year: "2020",
               credit: "Producer / Director: Bob Marsdan, Luke Williams",
               meta: "October Films · Channel 5 · 2020",
-              image: "assets/thumbs/the-secret-life-of-lighthouses.jpg"
+              image: "assets/thumbs/the-secret-life-of-lighthouses.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1280 / 720"
             },
             {
               title: "Around the World by Train with Sir Tony Robinson",
@@ -299,7 +356,10 @@
               year: "",
               credit: "Producer / Director: Fintan Maguire",
               meta: "Rumpus Media · Channel 5",
-              image: "assets/thumbs/around-the-world-by-train-with-sir-tony-robinson.jpg"
+              image: "assets/thumbs/around-the-world-by-train-with-sir-tony-robinson.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1024 / 576"
             },
             {
               title: "Rich House Poor House",
@@ -309,7 +369,10 @@
               year: "2019",
               credit: "Producer / Director: Simon Greenwood",
               meta: "Emporium Productions · Channel 5 · 2019",
-              image: "assets/thumbs/rich-house-poor-house.jpg"
+              image: "assets/thumbs/rich-house-poor-house.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "500 / 281"
             },
             {
               title: "The Unshockable Dr Ronx",
@@ -319,7 +382,9 @@
               year: "",
               credit: "Producer / Director: Jon Cahn",
               meta: "The Garden Productions · BBC Three",
-              image: "assets/thumbs/the-unshockable-dr-ronx.jpg"
+              image: "assets/thumbs/the-unshockable-dr-ronx.jpg",
+              captionBelow: true,
+              imageAspect: "1024 / 576"
             },
             {
               title: "British Planes That Won the War",
@@ -329,7 +394,10 @@
               year: "2019",
               credit: "Producer / Director: Mark Dolan, Luke Williams",
               meta: "October Films · Channel 5 · 2019",
-              image: "assets/thumbs/the-planes-that-built-britain.jpg"
+              image: "assets/thumbs/the-planes-that-built-britain.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "596 / 335"
             },
             {
               title: "Vegas 24/7",
@@ -339,7 +407,9 @@
               year: "2019",
               credit: "Producer / Director: John Bonney",
               meta: "Elephant House Studios · Channel 5 · 2019",
-              image: "assets/thumbs/vegas-24-7.jpg"
+              image: "assets/thumbs/vegas-24-7.jpg",
+              captionBelow: true,
+              imageAspect: "768 / 432"
             },
             {
               title: "20 Kids and Counting",
@@ -349,7 +419,10 @@
               year: "2017–18",
               credit: "Producer / Director: Liz Friend",
               meta: "Lion TV · Channel 4 · 2017–18",
-              image: "assets/thumbs/20-kids-and-counting.jpg"
+              image: "assets/thumbs/20-kids-and-counting.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1024 / 535"
             },
             {
               title: "Impossible Railways",
@@ -359,7 +432,10 @@
               year: "2017",
               credit: "Producer / Director: Neil Edwards, Gill Hennessey",
               meta: "TwoFour Productions · UKTV · 2017",
-              image: "assets/thumbs/impossible-railways.jpg"
+              image: "assets/thumbs/impossible-railways.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1280 / 720"
             },
             {
               title: "Walking Britain's Lost Railways",
@@ -369,7 +445,10 @@
               year: "2018",
               credit: "Producer / Director: Fintan Maguire",
               meta: "Rumpus Media · Channel 5 · 2018",
-              image: "assets/thumbs/walking-britain-s-lost-railway-lines.jpg"
+              image: "assets/thumbs/walking-britain-s-lost-railway-lines.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1024 / 576"
             },
             {
               title: "Building Britain's Canals",
@@ -379,7 +458,10 @@
               year: "",
               credit: "Producer / Director: Tom Cunningham",
               meta: "Elephant House Studios · Channel 5",
-              image: "assets/thumbs/building-britain-s-canals.jpg"
+              image: "assets/thumbs/building-britain-s-canals.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1024 / 576"
             },
             {
               title: "Great American Railroad Journeys",
@@ -389,7 +471,10 @@
               year: "2017",
               credit: "Producer / Director: Alison Kreps, John Comerford",
               meta: "Boundless Productions · BBC Two · 2017",
-              image: "assets/thumbs/great-american-railway-journeys.jpg"
+              image: "assets/thumbs/great-american-railway-journeys.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1024 / 535"
             },
             {
               title: "Great British Railway Journeys",
@@ -399,7 +484,10 @@
               year: "",
               credit: "Producer / Director: Alison Kreps, John Comerford",
               meta: "Boundless Productions · BBC Two",
-              image: "assets/thumbs/great-british-railway-journeys.jpg"
+              image: "assets/thumbs/great-british-railway-journeys.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1024 / 576"
             },
             {
               divider: true,
@@ -415,7 +503,10 @@
               year: "2016",
               credit: "Producer / Director: Juliete Riddle",
               meta: "The Guardian · Guardian Docs · 2016",
-              image: "assets/thumbs/heathrow-13.jpg"
+              image: "assets/thumbs/heathrow-13.jpg",
+              captionBelow: true,
+              imageAspect: "1024 / 683",
+              guardian: true
             },
             {
               title: "From Bronx to Yale",
@@ -425,7 +516,10 @@
               year: "2015",
               credit: "Producer / Director: Charlie Phillips",
               meta: "The Guardian · Guardian Docs · 2015",
-              image: "assets/thumbs/from-bronx-to-yale.jpg"
+              image: "assets/thumbs/from-bronx-to-yale.jpg",
+              captionBelow: true,
+              imageAspect: "1280 / 720",
+              guardian: true
             },
             {
               title: "This Changes Everything",
@@ -435,7 +529,11 @@
               year: "",
               credit: "Producer / Director: Avi Lewis",
               meta: "The Guardian · Guardian Docs",
-              image: "assets/thumbs/this-changes-everything.jpg"
+              image: "assets/thumbs/this-changes-everything.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1280 / 720",
+              guardian: true
             },
             {
               title: "Oklahoma's Deadliest Tornadoes",
@@ -445,7 +543,10 @@
               year: "",
               credit: "Producer / Director: Lindsey Trueman",
               meta: "Pioneer Productions · Nova",
-              image: "assets/thumbs/oklahoma-s-deadliest-tornado.jpg"
+              image: "assets/thumbs/oklahoma-s-deadliest-tornado.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "768 / 1024"
             },
             {
               title: "Don't Get Done Get Dom",
@@ -455,7 +556,10 @@
               year: "",
               credit: "Producer / Director: Adam Orr-Ewing",
               meta: "Flame TV · BBC One",
-              image: "assets/thumbs/don-t-get-done-get-dom.jpg"
+              image: "assets/thumbs/don-t-get-done-get-dom.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "780 / 439"
             },
             {
               title: "Heir Hunters",
@@ -465,7 +569,10 @@
               year: "",
               credit: "Producer / Director: Sarah Rest",
               meta: "Flame TV · BBC One",
-              image: "assets/thumbs/heir-hunters.jpg"
+              image: "assets/thumbs/heir-hunters.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "624 / 351"
             },
           ]
         },
@@ -480,7 +587,9 @@
               year: "2008",
               credit: "A film by Judd Ne'eman · Editor and scriptwriter",
               meta: "Judd Ne'eman · Festivals",
-              image: "assets/thumbs/z-tra-tomorrow.jpg"
+              image: "assets/thumbs/z-tra-tomorrow.jpg",
+              captionBelow: true,
+              imageAspect: "1600 / 813"
             },
             {
               title: "Silence",
@@ -490,7 +599,10 @@
               year: "2008",
               credit: "A film by Hadar Morag · Official selection, Cinéfondation, Festival de Cannes",
               meta: "Hadar Morag · Cinéfondation, Cannes",
-              image: "assets/thumbs/silence.jpg"
+              image: "assets/thumbs/silence.jpg",
+              captionBelow: true,
+              imageAspect: "1600 / 900",
+              keepGenre: true
             },
             {
               title: "Pinhas",
@@ -500,7 +612,10 @@
               year: "2009",
               credit: "A film by Pini Tavger · Finalist, Student Academy Awards",
               meta: "Pini Tavger · Student Academy Awards",
-              image: "assets/thumbs/pinhas.jpg"
+              image: "assets/thumbs/pinhas.jpg",
+              captionBelow: true,
+              imageAspect: "1600 / 900",
+              keepGenre: true
             },
             {
               title: "The Equestrian",
@@ -510,7 +625,11 @@
               year: "2012",
               credit: "Editor · shared credit with Jon Gregory",
               meta: "Feature · Festivals · 2012",
-              image: "assets/thumbs/the-equestrian.jpg"
+              image: "assets/thumbs/the-equestrian.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "1024 / 682",
+              keepGenre: true
             },
             {
               title: "Fifty-five shorts",
@@ -520,7 +639,9 @@
               year: "2000–10",
               credit: "Editor",
               meta: "Various · Venice, Tribeca, Toronto + · 2000–10",
-              image: "assets/thumbs/fifty-five-shorts.jpg"
+              image: "assets/thumbs/fifty-five-shorts.jpg",
+              captionBelow: true,
+              imageAspect: "1400 / 933"
             },
           ]
         }
@@ -659,7 +780,9 @@
           position: item.position || "",
           titleInImage: !!item.titleInImage,
           captionBelow: !!item.captionBelow,
-          imageAspect: item.imageAspect || ""
+          imageAspect: item.imageAspect || "",
+          keepGenre: !!item.keepGenre,
+          guardian: !!item.guardian
         });
       });
     });
@@ -812,6 +935,15 @@
       img.style.objectPosition = page.position;
     }
     wrap.appendChild(img);
+    if (page && page.guardian) {
+      var badge = document.createElement("span");
+      badge.className = "guardian-badge";
+      var badgeImg = document.createElement("img");
+      badgeImg.src = "assets/guardian-logo.svg";
+      badgeImg.alt = "The Guardian";
+      badge.appendChild(badgeImg);
+      wrap.appendChild(badge);
+    }
     return wrap;
   }
 
@@ -965,7 +1097,11 @@
       var el = document.getElementById(id);
       if (el) el.textContent = value || "";
     };
-    setText("tv-kicker", page.chapter);
+    var tvKicker = document.getElementById("tv-kicker");
+    if (tvKicker) {
+      tvKicker.textContent = page.keepGenre ? page.chapter : "";
+      tvKicker.hidden = !page.keepGenre;
+    }
     setText("tv-title", page.title);
     setText("tv-synopsis", page.synopsis);
     setText("tv-meta", pageMetaText(page));
