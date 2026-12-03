@@ -69,7 +69,8 @@
               image: "assets/thumbs/dogs-real.jpg",
               titleInImage: true,
               captionBelow: true,
-              imageAspect: "16 / 9"
+              imageAspect: "16 / 9",
+              position: "left center"
             },
             {
               title: "The Accused",

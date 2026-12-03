@@ -5729,7 +5729,7 @@ body {
   height: auto;
   max-width: 100%;
   max-height: 100%;
-  object-fit: fill !important;
+  object-fit: contain !important;
 }
 
 .tv-set .tv-screen .tv-media .book-still--divider img {
@@ -6251,4 +6251,47 @@ body {
 /* The Guardian title card is a logo — it keeps its shape inside the glass. */
 .tv-set .tv-screen .tv-media .book-still--divider img {
   object-fit: contain !important;
+}
+
+/* ============ books56: back to the books52 layout — picture fills its area, synopsis under it in the glass ============ */
+.tv-set .tv-screen.is-filled,
+.tv-set .tv-screen.is-poster {
+  display: flex;
+}
+
+.tv-set .tv-screen.is-filled .tv-media {
+  position: relative;
+  inset: auto;
+  flex: 0 0 calc(100% - clamp(88px, 22cqh, 124px));
+  align-self: stretch;
+  width: 100%;
+  height: auto;
+  margin-top: 0;
+  overflow: hidden;
+  aspect-ratio: auto;
+}
+
+.tv-set .tv-screen.is-poster .tv-media {
+  --tv-caption-room: min(30cqh, 8.75rem);
+  position: relative;
+  inset: auto;
+  flex: 0 0 auto;
+  align-self: center;
+  width: min(100%, calc((100cqh - var(--tv-caption-room)) * (var(--tv-media-aspect, 16 / 9))));
+  height: auto;
+  margin-top: 0;
+  aspect-ratio: var(--tv-media-aspect, 16 / 9);
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-set {
+  height: 100%;
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-bezel {
+  width: min(100%, calc((100dvh - 2 * var(--tv-inset)) * (966 / 852)));
+}
+
+/* The picture fills its frame edge-to-edge — no blur, no floating. */
+.tv-set .tv-screen.is-filled .tv-media .book-still img {
+  object-fit: cover !important;
 }
