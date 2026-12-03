@@ -951,6 +951,8 @@
     setText("tv-meta", pageMetaText(page));
     setText("tv-credit", page.credit);
     setText("tv-now", page.title);
+    var tvCaption = document.getElementById("tv-caption");
+    if (tvCaption) tvCaption.hidden = !!page.divider;
     var num = document.getElementById("tv-ch-num");
     if (num) num.textContent = String(bookIndex + 1).padStart(2, "0");
     if (tvBug) tvBug.textContent = channelLabel(bookIndex);

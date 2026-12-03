@@ -5675,3 +5675,86 @@ body {
 .ai-hud {
   z-index: 4;
 }
+
+/* ============ TV caption: picture rides at the top of the glass, synopsis in the space under it ============ */
+.tv-set .tv-screen .tv-media .book-still img {
+  object-position: center top !important;
+}
+
+/* Divider title card fills the glass like any other channel */
+.tv-set .tv-screen .tv-media .book-still--divider {
+  background: #000;
+}
+
+.tv-set .tv-screen .tv-media .book-still--divider img {
+  padding: 0;
+}
+
+.tv-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 2.4rem 1.15rem 0.85rem;
+  background: linear-gradient(180deg, rgba(3, 3, 4, 0) 0%, rgba(3, 3, 4, 0.74) 44%, rgba(3, 3, 4, 0.95) 100%);
+  pointer-events: none;
+  text-align: left;
+}
+
+.tv-caption[hidden] {
+  display: none;
+}
+
+.tv-caption .tv-kicker {
+  margin: 0 0 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e8c877;
+}
+
+.tv-caption h3 {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2.2vw, 1.32rem);
+  line-height: 1.12;
+  color: #fff8ea;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+}
+
+.tv-caption .tv-synopsis {
+  margin: 0 0 0.25rem;
+  max-width: 58ch;
+  font-size: clamp(0.74rem, 1.5vw, 0.85rem);
+  line-height: 1.4;
+  color: rgba(244, 234, 216, 0.93);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tv-caption .tv-meta,
+.tv-caption .tv-credit {
+  margin: 0.12rem 0 0;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: rgba(244, 234, 216, 0.66);
+}
+
+.tv-caption .tv-credit {
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .tv-caption {
+    padding: 1.5rem 0.8rem 0.55rem;
+  }
+
+  .tv-caption .tv-meta,
+  .tv-caption .tv-credit {
+    display: none;
+  }
+}
