@@ -5729,7 +5729,7 @@ body {
   height: auto;
   max-width: 100%;
   max-height: 100%;
-  object-fit: contain !important;
+  object-fit: fill !important;
 }
 
 .tv-set .tv-screen .tv-media .book-still--divider img {
@@ -6189,4 +6189,66 @@ body {
 
 .book-portfolio[data-catalog="cutting"] .tv-main > .tv-caption {
   width: 100%;
+}
+
+/* ============ books55: the TV is back — picture stretched to fill its screen, whole ============ */
+.tv-view .tv-frame-img {
+  display: block;
+}
+
+.tv-view .tv-brand {
+  display: flex;
+}
+
+.tv-view .tv-knob {
+  display: block;
+}
+
+.tv-view .tv-set {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.tv-view .tv-bezel {
+  height: auto;
+}
+
+.tv-view .tv-screen::before,
+.tv-view .tv-screen::after {
+  display: block;
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-bezel {
+  width: min(100%, calc((100dvh - 2 * var(--tv-inset) - 9rem) * (966 / 852)));
+  height: auto;
+  aspect-ratio: 966 / 852;
+  padding: clamp(10px, 1.6vw, 16px);
+  padding-bottom: 8px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #2c2c30, #101012 70%);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-set .tv-screen {
+  left: 14.7%;
+  top: 13.5%;
+  width: 64.4%;
+  height: 58.2%;
+  border-radius: 9% / 13%;
+  background: radial-gradient(120% 90% at 50% 42%, #17181a 0%, #060607 78%);
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.85),
+    inset 0 0 46px rgba(0, 0, 0, 0.6);
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-main > .tv-caption {
+  width: min(100%, calc((100dvh - 2 * var(--tv-inset) - 9rem) * (966 / 852)));
+}
+
+/* The Guardian title card is a logo — it keeps its shape inside the glass. */
+.tv-set .tv-screen .tv-media .book-still--divider img {
+  object-fit: contain !important;
 }
