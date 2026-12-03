@@ -125,7 +125,9 @@
               year: "2022",
               credit: "Exec Producers: Tim Quicke, Roger Oldham",
               meta: "Avalon Media · Channel 4 · 2022",
-              image: "assets/thumbs/dirty-house-rescue-queens-of-clean.jpg"
+              image: "assets/thumbs/dirty-house-rescue-queens-of-clean.jpg",
+              captionBelow: true,
+              imageAspect: "24 / 7"
             },
             {
               title: "The Real Marigold Hotel",
@@ -650,7 +652,9 @@
           site: item.site || "",
           embed: item.embed || "",
           position: item.position || "",
-          titleInImage: !!item.titleInImage
+          titleInImage: !!item.titleInImage,
+          captionBelow: !!item.captionBelow,
+          imageAspect: item.imageAspect || ""
         });
       });
     });
@@ -899,6 +903,15 @@
     if (bookVolume) bookVolume.classList.remove("is-flipping", "is-open-cover");
   }
 
+  var knobAngles = {};
+
+  function turnKnob(name, degrees) {
+    var face = document.querySelector(".tv-knob--" + name + " .tv-knob-face");
+    if (!face) return;
+    knobAngles[name] = (knobAngles[name] || 0) + degrees;
+    face.style.setProperty("--knob-turn", knobAngles[name] + "deg");
+  }
+
   function channelLabel(index) {
     return "CH " + String(index + 1).padStart(2, "0");
   }
@@ -958,7 +971,10 @@
       tvCaption.hidden = !!page.divider;
       tvCaption.classList.toggle("is-title-in-art", !!page.titleInImage);
     }
-    if (tvScreen) tvScreen.classList.toggle("is-filled", !!page.titleInImage);
+    if (tvScreen) {
+      tvScreen.classList.toggle("is-filled", !!page.titleInImage || !!page.captionBelow);
+      tvScreen.style.setProperty("--tv-media-aspect", page.imageAspect || "16 / 9");
+    }
     var now = document.getElementById("tv-now");
     if (now) now.hidden = !!page.titleInImage;
     var num = document.getElementById("tv-ch-num");
@@ -975,6 +991,12 @@
     if (!pages.length) return;
     var target = ((index % pages.length) + pages.length) % pages.length;
     if (target === bookIndex && tvPlayer && tvPlayer.innerHTML) return;
+    var delta = target - bookIndex;
+    if (delta > pages.length / 2) delta -= pages.length;
+    if (delta < -pages.length / 2) delta += pages.length;
+    var turn = Math.max(-84, Math.min(84, delta * 28));
+    if (turn > 0) turnKnob("next", turn);
+    if (turn < 0) turnKnob("prev", turn);
     if (reduceMotion || !tvScreen) {
       setChannel(target);
       return;
@@ -1472,6 +1494,7 @@
     el.addEventListener("click", function (event) {
       event.preventDefault();
       event.stopPropagation();
+      if (el.classList.contains("tv-knob--guide")) turnKnob("guide", 30);
       if (!tvGuide) return;
       var opening = tvGuide.hidden;
       tvGuide.hidden = !opening;

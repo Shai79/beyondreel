@@ -4869,7 +4869,7 @@ button.door {
 
 .tv-knob {
   position: absolute;
-  left: 88.6%;
+  left: 90.5%;
   z-index: 8;
   width: 10.5%;
   aspect-ratio: 1;
@@ -4881,15 +4881,71 @@ button.door {
   cursor: pointer;
 }
 
-.tv-knob--next { top: 30.5%; }
-.tv-knob--prev { top: 43.8%; }
-.tv-knob--guide { top: 56.8%; }
+.tv-knob--next { top: 25.2%; }
+.tv-knob--prev { top: 39%; }
+.tv-knob--guide { top: 52.8%; }
 
-.tv-knob:hover,
+/* The knob on the set is the button. No painted circle around it. */
+.tv-knob-face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(var(--knob-turn, 0deg));
+  background:
+    radial-gradient(circle at 34% 28%, #7a7b80 0%, #3b3b40 38%, #17171a 72%, #050506 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.35),
+    inset 0 -5px 8px rgba(0, 0, 0, 0.8),
+    0 3px 6px rgba(0, 0, 0, 0.55);
+  transition: transform 0.35s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.tv-knob-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.13) 0deg 2deg, transparent 2deg 10deg);
+}
+
+.tv-knob-face::after {
+  content: "";
+  position: absolute;
+  left: 46%;
+  top: 7%;
+  width: 8%;
+  height: 38%;
+  border-radius: 999px;
+  background: #e9e0c8;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.tv-knob--next .tv-knob-face { width: 94%; }
+.tv-knob--prev .tv-knob-face { width: 74%; }
+.tv-knob--guide .tv-knob-face { width: 84%; }
+
+.tv-knob:hover .tv-knob-face,
+.tv-knob:active .tv-knob-face {
+  filter: brightness(1.14);
+}
+
 .tv-knob:focus-visible {
-  background: rgba(255, 215, 130, 0.16);
-  box-shadow: 0 0 0 2px rgba(224, 184, 78, 0.8);
   outline: none;
+}
+
+.tv-knob:focus-visible .tv-knob-face {
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.35),
+    inset 0 -5px 8px rgba(0, 0, 0, 0.8),
+    0 0 0 2px rgba(255, 248, 234, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-knob-face {
+    transition: none;
+  }
 }
 
 /* AI portfolio view (replaces the Blink book) */
@@ -5809,7 +5865,7 @@ body {
   flex: 0 0 auto;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--tv-media-aspect, 16 / 9);
 }
 
 .tv-set .tv-screen.is-filled .tv-media .book-still {
