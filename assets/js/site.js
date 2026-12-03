@@ -54,7 +54,9 @@
               credit: "Exec Producer: John Widdup",
               meta: "North One · Discovery · 2026",
               image: "assets/thumbs/wheeler.jpg",
-              titleInImage: true
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "16 / 9"
             },
             {
               title: "Dogs Behaving (Very) Badly",
@@ -64,7 +66,10 @@
               year: "2021–26",
               credit: "Exec Producers: Tim Quicke, Will Stanford",
               meta: "Avalon Media · Channel 5 · 2021–26",
-              image: "assets/thumbs/dogs-real.jpg"
+              image: "assets/thumbs/dogs-real.jpg",
+              titleInImage: true,
+              captionBelow: true,
+              imageAspect: "4 / 3"
             },
             {
               title: "The Accused",
@@ -972,8 +977,8 @@
       tvCaption.classList.toggle("is-title-in-art", !!page.titleInImage);
     }
     if (tvScreen) {
-      tvScreen.classList.toggle("is-filled", !!page.titleInImage || !!page.captionBelow);
-      tvScreen.style.setProperty("--tv-media-aspect", page.imageAspect || "16 / 9");
+      tvScreen.classList.toggle("is-filled", page.captionBelow);
+      tvScreen.style.setProperty("--tv-media-aspect", page.imageAspect);
     }
     var now = document.getElementById("tv-now");
     if (now) now.hidden = !!page.titleInImage;

@@ -5655,6 +5655,7 @@ body {
   top: 13.5%;
   width: 64.4%;
   height: 58.2%;
+  container-type: size;
   border-radius: 9% / 13%;
   background: radial-gradient(120% 90% at 50% 42%, #17181a 0%, #060607 78%);
   box-shadow:
@@ -5732,14 +5733,24 @@ body {
   z-index: 4;
 }
 
-/* ============ TV caption: picture rides at the top of the glass, synopsis in the space under it ============ */
-.tv-set .tv-screen .tv-media .book-still img {
-  object-position: center top !important;
+/* Keep the whole picture clear of the rounded glass corners. */
+.tv-set .tv-screen .tv-media {
+  inset: 2% 5%;
 }
 
-/* Divider title card fills the glass like any other channel */
-.tv-set .tv-screen .tv-media .book-still--divider {
+.tv-set .tv-screen .tv-media .book-still {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: start center;
   background: #000;
+}
+
+.tv-set .tv-screen .tv-media .book-still img {
+  position: static;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-position: center top !important;
 }
 
 .tv-set .tv-screen .tv-media .book-still--divider img {
@@ -5816,42 +5827,6 @@ body {
   display: none;
 }
 
-.book-portfolio[data-catalog="cutting"] .book-shell {
-  width: min(1180px, calc(100vw - 1rem)) !important;
-  height: min(96dvh, 980px) !important;
-}
-
-.book-portfolio[data-catalog="cutting"] .tv-view {
-  background: transparent;
-  align-items: center;
-  padding: 0;
-  gap: 0.75rem;
-}
-
-.book-portfolio[data-catalog="cutting"] .tv-main,
-.book-portfolio[data-catalog="cutting"] .tv-set {
-  height: 100%;
-  min-height: 0;
-  justify-content: center;
-}
-
-.book-portfolio[data-catalog="cutting"] .tv-bezel {
-  width: auto;
-  max-width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.book-portfolio[data-catalog="cutting"] .tv-frame-img {
-  width: auto;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
 /* Poster on top. The words start on the next line, with no empty band between them. */
 .tv-set .tv-screen.is-filled {
   display: flex;
@@ -5860,37 +5835,35 @@ body {
 }
 
 .tv-set .tv-screen.is-filled .tv-media {
-  position: relative !important;
-  inset: auto !important;
+  /* For tall stills, trade width for caption room without changing the ratio. */
+  --tv-caption-room: min(48cqh, 8.75rem);
+  position: relative;
+  inset: auto;
   flex: 0 0 auto;
-  width: 100%;
-  height: auto;
+  align-self: center;
+  margin-top: 2cqh;
+  width: min(90%, calc((96cqh - var(--tv-caption-room)) * (var(--tv-media-aspect, 16 / 9))));
   aspect-ratio: var(--tv-media-aspect, 16 / 9);
 }
 
-.tv-set .tv-screen.is-filled .tv-media .book-still {
-  position: absolute;
-  inset: 0;
-  background: #000;
-}
-
 .tv-set .tv-screen.is-filled .tv-media .book-still img {
-  object-fit: contain !important;
-  object-position: center top !important;
+  width: 100%;
+  height: 100%;
 }
 
 .tv-set .tv-screen.is-filled .tv-caption {
   position: relative;
-  left: auto;
-  right: auto;
-  bottom: auto;
-  flex: 1 1 auto;
+  inset: auto;
+  flex: 1 1 0;
   min-height: 0;
-  padding: 0.5rem 1rem 0.5rem;
-  background: #000;
+  margin-bottom: 2cqh;
+  padding: min(8px, 7cqh) max(0.5rem, 9cqw) 0;
+  overflow: auto;
+  pointer-events: auto;
+  background: transparent;
 }
 
-/* The set fills the window, as in the close-up. The guide floats clear of it instead of shrinking it. */
+/* The guide has its own space at right; the set fits both remaining width and height. */
 .book-portfolio[data-catalog="cutting"] {
   padding: 0 !important;
 }
@@ -5902,16 +5875,54 @@ body {
   max-height: 100dvh !important;
 }
 
-.book-portfolio[data-catalog="cutting"] .tv-view {
-  display: block;
+.book-portfolio[data-catalog="cutting"] .book-shell:has(.tv-view:not([hidden])) {
+  animation-name: tv-fade-in;
 }
 
-.book-portfolio[data-catalog="cutting"] .tv-remote {
-  position: absolute;
-  top: 4.25rem;
-  right: 0.85rem;
+@keyframes tv-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.book-portfolio[data-catalog="cutting"] .flip-volume:has(.tv-view:not([hidden])) {
+  touch-action: auto;
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-view {
+  --tv-inset: clamp(4px, 1vw, 0.85rem);
+  --tv-remote-top: min(4.25rem, 35dvh);
+  grid-template-columns: minmax(0, 1fr) clamp(72px, 30vw, 168px);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--tv-inset);
+  padding: var(--tv-inset);
+  overflow: hidden;
+  background: transparent;
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-set {
+  height: 100%;
+  min-height: 0;
+  justify-content: center;
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-bezel {
+  width: min(100%, calc((100dvh - 2 * var(--tv-inset)) * (966 / 852)));
+  aspect-ratio: 966 / 852;
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-view > .tv-remote {
+  position: relative;
+  top: auto;
   z-index: 30;
-  width: 168px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-content: stretch;
+  max-height: calc(100% - var(--tv-remote-top));
+  margin-top: var(--tv-remote-top);
+  padding: clamp(0.35rem, 1vw, 0.85rem);
+  overflow: auto;
+  overflow-wrap: anywhere;
 }
 
 .book-portfolio[data-catalog="cutting"] .book-close {
@@ -5926,13 +5937,13 @@ body {
   -webkit-line-clamp: unset;
   overflow: visible;
   max-width: none;
-  font-size: clamp(0.95rem, 1.55vw, 1.25rem);
+  font-size: clamp(0.74rem, 3.2cqw, 1.25rem);
   line-height: 1.35;
 }
 
 .tv-set .tv-screen.is-filled .tv-caption .tv-meta,
 .tv-set .tv-screen.is-filled .tv-caption .tv-credit {
-  font-size: clamp(0.78rem, 1.15vw, 0.9rem);
+  font-size: clamp(0.68rem, 2.3cqw, 0.9rem);
 }
 
 .tv-caption.is-title-in-art .tv-kicker,
@@ -5945,8 +5956,8 @@ body {
     padding: 1.5rem 0.8rem 0.55rem;
   }
 
-  .tv-caption .tv-meta,
-  .tv-caption .tv-credit {
+  .tv-screen:not(.is-filled) .tv-caption .tv-meta,
+  .tv-screen:not(.is-filled) .tv-caption .tv-credit {
     display: none;
   }
 }
