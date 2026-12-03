@@ -5804,12 +5804,13 @@ body {
 }
 
 .tv-set .tv-screen.is-filled .tv-media {
-  position: relative;
-  inset: auto;
-  flex: 0 0 auto;
+  position: relative !important;
+  inset: auto !important;
+  flex: 1 1 auto;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  min-height: 0;
+  aspect-ratio: auto;
 }
 
 .tv-set .tv-screen.is-filled .tv-media .book-still {
@@ -5820,7 +5821,7 @@ body {
 
 .tv-set .tv-screen.is-filled .tv-media .book-still img {
   object-fit: cover !important;
-  object-position: center center !important;
+  object-position: center 40% !important;
 }
 
 .tv-set .tv-screen.is-filled .tv-caption {
@@ -5828,12 +5829,8 @@ body {
   left: auto;
   right: auto;
   bottom: auto;
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 0.55rem 0.9rem 0.4rem;
+  flex: 0 0 auto;
+  padding: 0.45rem 0.9rem 0.5rem;
   background: #000;
 }
 
