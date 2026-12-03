@@ -701,8 +701,7 @@
           String(offset + i + 1).padStart(2, "0") +
           "</span>";
         btn.addEventListener("click", function () {
-          if (activeCatalog === "cutting") enterTV(Number(btn.getAttribute("data-book-index")));
-          else enterAI(Number(btn.getAttribute("data-book-index")));
+          enterFlip(Number(btn.getAttribute("data-book-index")));
         });
         li.appendChild(btn);
         indexList.appendChild(li);
@@ -1275,8 +1274,7 @@
     book.hidden = false;
     document.body.classList.add("book-open");
     var startIndex = typeof index === "number" && !isNaN(index) ? index : 0;
-    if (activeCatalog === "cutting") enterTV(startIndex);
-    else enterAI(startIndex);
+    enterFlip(startIndex);
     var closeBtn = book.querySelector(".book-close");
     if (closeBtn) closeBtn.focus();
   }
@@ -1317,8 +1315,7 @@
 
   document.querySelectorAll("[data-book-start]").forEach(function (el) {
     el.addEventListener("click", function () {
-      if (activeCatalog === "cutting") enterTV(0);
-      else enterAI(0);
+      enterFlip(0);
     });
   });
 
