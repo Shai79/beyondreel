@@ -5052,3 +5052,47 @@ button.door {
 .hero-shelf {
   margin-top: calc(clamp(1.2rem, 3.5vh, 2.2rem) + 50px);
 }
+
+/* Hero: dead-centre banner + books at any viewport */
+.hero-banner {
+  margin-inline: auto;
+}
+
+.hero-shelf {
+  justify-content: center;
+  margin-inline: auto;
+}
+
+/* Brighter homepage book covers */
+.shelf-cover img {
+  filter: brightness(1.22) contrast(1.05) saturate(1.07);
+}
+
+/* Guardian Docs divider: printed title page inside the book */
+.book-portfolio[data-catalog="cutting"] .book-still--divider,
+.book-still--divider {
+  background: #f5efe2;
+}
+
+.book-still--divider img {
+  object-fit: contain;
+  padding: 9% 11%;
+  box-sizing: border-box;
+}
+
+.book-index-divider-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--gold-bright, #d8ab4e);
+  cursor: pointer;
+}
+
+.book-index-divider-btn:hover,
+.book-index-divider-btn:focus-visible {
+  text-decoration: underline;
+}

@@ -394,6 +394,12 @@
               image: "assets/thumbs/great-british-railway-journeys.jpg"
             },
             {
+              divider: true,
+              title: "Guardian Docs",
+              synopsis: "Three documentaries for The Guardian — Heathrow 13, From Bronx to Yale and This Changes Everything.",
+              image: "assets/thumbs/guardian-docs.jpg"
+            },
+            {
               title: "Heathrow 13",
               synopsis: "Thirteen activists who staged a peaceful Heathrow runway protest — and faced jail as climate protesters.",
               company: "The Guardian",
@@ -636,6 +642,7 @@
           year: item.year || "",
           credit: item.credit || "",
           meta: item.meta || "",
+          divider: !!item.divider,
           type: type,
           image: item.image || "",
           video: item.video || "",
@@ -689,6 +696,21 @@
       heading.textContent = chapter.label;
       indexList.appendChild(heading);
       chapter.items.forEach(function (item, i) {
+        if (item.divider) {
+          var dHead = document.createElement("li");
+          dHead.className = "book-index-chapter book-index-divider";
+          var dBtn = document.createElement("button");
+          dBtn.type = "button";
+          dBtn.className = "book-index-divider-btn";
+          dBtn.textContent = item.title;
+          dBtn.setAttribute("data-book-index", String(offset + i));
+          dBtn.addEventListener("click", function () {
+            enterFlip(Number(dBtn.getAttribute("data-book-index")));
+          });
+          dHead.appendChild(dBtn);
+          indexList.appendChild(dHead);
+          return;
+        }
         var li = document.createElement("li");
         var btn = document.createElement("button");
         btn.type = "button";
@@ -770,7 +792,7 @@
       }
       return wrap;
     }
-    wrap.className = "book-still";
+    wrap.className = page && page.divider ? "book-still book-still--divider" : "book-still";
     var img = document.createElement("img");
     img.src = page && page.image ? page.image : "";
     img.alt = page && page.title ? page.title : "";
