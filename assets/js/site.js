@@ -53,7 +53,8 @@
               year: "2026",
               credit: "Exec Producer: John Widdup",
               meta: "North One · Discovery · 2026",
-              image: "assets/thumbs/wheeler.jpg"
+              image: "assets/thumbs/wheeler.jpg",
+              titleInImage: true
             },
             {
               title: "Dogs Behaving (Very) Badly",
@@ -648,7 +649,8 @@
           video: item.video || "",
           site: item.site || "",
           embed: item.embed || "",
-          position: item.position || ""
+          position: item.position || "",
+          titleInImage: !!item.titleInImage
         });
       });
     });
@@ -952,7 +954,13 @@
     setText("tv-credit", page.credit);
     setText("tv-now", page.title);
     var tvCaption = document.getElementById("tv-caption");
-    if (tvCaption) tvCaption.hidden = !!page.divider;
+    if (tvCaption) {
+      tvCaption.hidden = !!page.divider;
+      tvCaption.classList.toggle("is-title-in-art", !!page.titleInImage);
+    }
+    if (tvScreen) tvScreen.classList.toggle("is-filled", !!page.titleInImage);
+    var now = document.getElementById("tv-now");
+    if (now) now.hidden = !!page.titleInImage;
     var num = document.getElementById("tv-ch-num");
     if (num) num.textContent = String(bookIndex + 1).padStart(2, "0");
     if (tvBug) tvBug.textContent = channelLabel(bookIndex);
