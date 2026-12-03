@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=books57">
+  <link rel="stylesheet" href="assets/css/site.css?v=books58">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -60,7 +60,7 @@
       <div class="spread" role="group" aria-label="Portfolios — one book, two crafts">
         <article class="spread-page spread-page--tv">
           <button class="spread-media" type="button" data-open-book="cutting" aria-haspopup="dialog" aria-controls="book-portfolio" aria-label="Open The Cutting Edge portfolio">
-            <img src="assets/vintage-tv.webp" alt="Vintage television set" width="1932" height="1704">
+            <img src="assets/vintage-tv-hires.webp" alt="Vintage television set" width="1152" height="864">
           </button>
           <h2>The Cutting Edge</h2>
           <p class="spread-kicker">Factual television &amp; documentary film</p>
@@ -128,7 +128,7 @@
               <div class="tv-main">
                 <div class="tv-set">
                   <div class="tv-bezel">
-                    <img class="tv-frame-img" src="assets/vintage-tv.webp" alt="" aria-hidden="true" width="1932" height="1704">
+                    <img class="tv-frame-img" src="assets/vintage-tv-hires.webp" alt="" aria-hidden="true" width="1152" height="864">
                     <div class="tv-screen" id="tv-screen">
                       <div class="tv-media" id="tv-player"></div>
                       <div class="tv-caption" id="tv-caption">
@@ -153,19 +153,26 @@
                       <span>BEYOND · THE CUTTING EDGE</span>
                       <span class="tv-led"></span>
                     </div>
-                    <button class="tv-knob tv-knob--next" type="button" data-tv-next aria-label="Next channel" title="Channel up"><span class="tv-knob-face" aria-hidden="true"></span></button>
-                    <button class="tv-knob tv-knob--prev" type="button" data-tv-prev aria-label="Previous channel" title="Channel down"><span class="tv-knob-face" aria-hidden="true"></span></button>
-                    <button class="tv-knob tv-knob--guide" type="button" data-tv-guide aria-label="Channel guide" title="Channel guide"><span class="tv-knob-face" aria-hidden="true"></span></button>
                   </div>
                   <div class="tv-stand" aria-hidden="true"></div>
                 </div>
               </div>
               <div class="tv-remote" aria-label="TV remote">
                 <p class="tv-remote-label">Remote</p>
-                <button type="button" class="tv-btn tv-btn--guide" data-tv-guide>Guide</button>
                 <div class="tv-ch-display" aria-live="polite"><span>CH</span><strong id="tv-ch-num">01</strong></div>
-                <button type="button" class="tv-btn tv-btn--ch" data-tv-prev aria-label="Previous channel">CH −</button>
-                <button type="button" class="tv-btn tv-btn--ch" data-tv-next aria-label="Next channel">CH +</button>
+                <div class="tv-ch-rocker">
+                  <button type="button" class="tv-btn tv-btn--ch" data-tv-prev aria-label="Previous channel">−</button>
+                  <button type="button" class="tv-btn tv-btn--ch" data-tv-next aria-label="Next channel">+</button>
+                </div>
+                <button type="button" class="tv-btn tv-btn--guide" data-tv-guide>Guide</button>
+                <button type="button" class="tv-btn" data-tv-adjust aria-pressed="false">Adjust picture</button>
+                <div class="tv-adjust-panel" id="tv-adjust-panel" hidden>
+                  <label class="tv-zoom-label" for="tv-zoom">Picture size · <span id="tv-zoom-val">100%</span></label>
+                  <input type="range" id="tv-zoom" min="100" max="220" step="1" value="100">
+                  <button type="button" class="tv-btn tv-btn--small" data-tv-fit>Whole picture</button>
+                  <button type="button" class="tv-btn tv-btn--small" data-tv-reset>Reset picture</button>
+                  <p class="tv-adjust-hint">Drag the picture to move it. Saved per channel on this device.</p>
+                </div>
                 <button type="button" class="tv-btn" data-book-view>Book view</button>
                 <p class="tv-now" id="tv-now"></p>
                 <p class="tv-hint">Click the screen for CH + · ↑ ↓ also switch</p>
@@ -317,6 +324,6 @@
     <p>© 2026 Shai Rodogovsky · Rodofilms Ltd</p>
   </footer>
 
-  <script src="assets/js/site.js?v=books57" defer></script>
+  <script src="assets/js/site.js?v=books58" defer></script>
 </body>
 </html>

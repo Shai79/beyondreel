@@ -1085,6 +1085,7 @@
       tvPlayer.innerHTML = "";
       tvPlayer.appendChild(renderMedia(page));
     }
+    applyFraming();
     var setText = function (id, value) {
       var el = document.getElementById(id);
       if (el) el.textContent = value || "";
@@ -1114,6 +1115,7 @@
       tvScreen.classList.toggle("is-cover", page.screenFit === "fill");
       tvScreen.style.setProperty("--tv-media-aspect", page.imageAspect);
     }
+    applyFraming();
     var now = document.getElementById("tv-now");
     if (now) now.hidden = !!page.titleInImage;
     var num = document.getElementById("tv-ch-num");
@@ -1615,6 +1617,129 @@
     });
   });
 
+  /* ---- Per-channel picture framing: he can play with size/position himself ---- */
+  var FRAME_KEY = "br-tv-framing-v1";
+  var frameStore = {};
+  try {
+    frameStore = JSON.parse(localStorage.getItem(FRAME_KEY) || "{}") || {};
+  } catch (e) {
+    frameStore = {};
+  }
+  var adjusting = false;
+
+  function saveFrameStore() {
+    try {
+      localStorage.setItem(FRAME_KEY, JSON.stringify(frameStore));
+    } catch (e) {}
+  }
+
+  function frameFor(index) {
+    if (!frameStore[index]) frameStore[index] = {};
+    return frameStore[index];
+  }
+
+  function effectiveFit() {
+    var f = frameStore[bookIndex] || {};
+    if (f.fit) return f.fit;
+    return tvScreen && tvScreen.classList.contains("is-cover") ? "cover" : "contain";
+  }
+
+  function applyFraming() {
+    if (!tvPlayer) return;
+    var img = tvPlayer.querySelector("img");
+    if (!img) return;
+    var f = frameStore[bookIndex] || {};
+    var s = f.s || 1;
+    img.style.transform =
+      "translate(" + (f.x || 0) + "px," + (f.y || 0) + "px) scale(" + s + ")";
+    if (f.fit) img.setAttribute("data-fit", f.fit);
+    else img.removeAttribute("data-fit");
+    var zoom = document.getElementById("tv-zoom");
+    if (zoom) zoom.value = String(Math.round(s * 100));
+    var zoomVal = document.getElementById("tv-zoom-val");
+    if (zoomVal) zoomVal.textContent = Math.round(s * 100) + "%";
+    var fitBtn = document.querySelector("[data-tv-fit]");
+    if (fitBtn) fitBtn.textContent = effectiveFit() === "cover" ? "Filling frame" : "Whole picture";
+  }
+
+  function setAdjusting(on) {
+    adjusting = on;
+    if (tvScreen) tvScreen.classList.toggle("is-adjusting", on);
+    var panel = document.getElementById("tv-adjust-panel");
+    if (panel) panel.hidden = !on;
+    document.querySelectorAll("[data-tv-adjust]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (on) applyFraming();
+  }
+
+  document.querySelectorAll("[data-tv-adjust]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setAdjusting(!adjusting);
+    });
+  });
+
+  var zoomInput = document.getElementById("tv-zoom");
+  if (zoomInput) {
+    zoomInput.addEventListener("input", function () {
+      frameFor(bookIndex).s = Number(zoomInput.value) / 100;
+      applyFraming();
+      saveFrameStore();
+    });
+  }
+
+  document.querySelectorAll("[data-tv-fit]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      frameFor(bookIndex).fit = effectiveFit() === "cover" ? "contain" : "cover";
+      applyFraming();
+      saveFrameStore();
+    });
+  });
+
+  document.querySelectorAll("[data-tv-reset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      delete frameStore[bookIndex];
+      applyFraming();
+      saveFrameStore();
+    });
+  });
+
+  var dragState = null;
+  if (tvScreen) {
+    tvScreen.addEventListener("pointerdown", function (event) {
+      if (!adjusting) return;
+      if (event.target && event.target.closest && event.target.closest(".tv-guide, button, a, input")) return;
+      var f = frameFor(bookIndex);
+      dragState = { x: event.clientX, y: event.clientY, fx: f.x || 0, fy: f.y || 0 };
+      event.preventDefault();
+    });
+    window.addEventListener("pointermove", function (event) {
+      if (!dragState) return;
+      var f = frameFor(bookIndex);
+      f.x = dragState.fx + (event.clientX - dragState.x);
+      f.y = dragState.fy + (event.clientY - dragState.y);
+      applyFraming();
+    });
+    window.addEventListener("pointerup", function () {
+      if (!dragState) return;
+      dragState = null;
+      saveFrameStore();
+    });
+    tvScreen.addEventListener(
+      "wheel",
+      function (event) {
+        if (!adjusting) return;
+        event.preventDefault();
+        var f = frameFor(bookIndex);
+        var s = (f.s || 1) * (event.deltaY < 0 ? 1.06 : 0.94);
+        f.s = Math.min(2.2, Math.max(1, s));
+        applyFraming();
+        saveFrameStore();
+      },
+      { passive: false }
+    );
+  }
+
   document.querySelectorAll("[data-tv-next]").forEach(function (el) {
     el.addEventListener("click", function (event) {
       event.preventDefault();
@@ -1648,6 +1773,7 @@
 
   if (tvScreen) {
     tvScreen.addEventListener("click", function (event) {
+      if (adjusting) return;
       if (event.target && event.target.closest && event.target.closest(".tv-guide, button, a")) return;
       if (tvGuide && !tvGuide.hidden) return;
       nextChannel();
