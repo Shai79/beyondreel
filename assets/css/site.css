@@ -5807,15 +5807,48 @@ body {
   display: none;
 }
 
-/* Poster on top. The words start on the next line, with no empty band between them. */
-.tv-set .tv-screen.is-filled {
+/* Picture fills the glass; the words sit underneath in a fixed caption strip. */
+.tv-set .tv-screen.is-filled,
+.tv-set .tv-screen.is-poster {
   display: flex;
   flex-direction: column;
   background: #000;
 }
 
+/* Full-screen mode: the still is contained over a darkened blurred fill of
+   itself, so the glass is always full and no artwork is ever cropped. */
 .tv-set .tv-screen.is-filled .tv-media {
-  /* Picture fills the glass edge to edge; tall stills only shrink enough to leave caption room. */
+  position: relative;
+  inset: auto;
+  flex: 0 0 calc(100% - clamp(88px, 22cqh, 124px));
+  align-self: stretch;
+  width: 100%;
+  margin-top: 0;
+  overflow: hidden;
+}
+
+.tv-set .tv-screen.is-filled .tv-media .book-still::before {
+  content: "";
+  position: absolute;
+  inset: -22px;
+  background-image: var(--still-bg, none);
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) brightness(0.5) saturate(1.05);
+  pointer-events: none;
+}
+
+.tv-set .tv-screen.is-filled .tv-media .book-still img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  object-position: center !important;
+}
+
+/* Poster mode: portrait posters stay whole, words underneath. */
+.tv-set .tv-screen.is-poster .tv-media {
   --tv-caption-room: min(30cqh, 8.75rem);
   position: relative;
   inset: auto;
@@ -5826,21 +5859,27 @@ body {
   aspect-ratio: var(--tv-media-aspect, 16 / 9);
 }
 
-.tv-set .tv-screen.is-filled .tv-media .book-still img {
+.tv-set .tv-screen.is-poster .tv-media .book-still img {
   width: 100%;
   height: 100%;
 }
 
-.tv-set .tv-screen.is-filled .tv-caption {
+.tv-set .tv-screen.is-filled .tv-caption,
+.tv-set .tv-screen.is-poster .tv-caption {
   position: relative;
   inset: auto;
   flex: 1 1 0;
   min-height: 0;
   margin-bottom: 2cqh;
-  padding: min(8px, 7cqh) max(0.5rem, 9cqw) 0;
-  overflow: auto;
+  padding: min(8px, 7cqh) clamp(0.5rem, 4cqw, 1rem) 0;
+  overflow: hidden;
   pointer-events: auto;
   background: transparent;
+}
+
+.tv-set .tv-screen.is-filled .tv-caption {
+  flex: 0 0 clamp(88px, 22cqh, 124px);
+  margin-bottom: 0;
 }
 
 /* The guide has its own space at right; the set fits both remaining width and height. */
@@ -5912,49 +5951,63 @@ body {
   background: rgba(10, 10, 12, 0.72);
 }
 
-.tv-set .tv-screen.is-filled .tv-caption .tv-synopsis {
-  display: block;
-  -webkit-line-clamp: unset;
-  overflow: visible;
+.tv-set .tv-screen.is-filled .tv-caption h3,
+.tv-set .tv-screen.is-poster .tv-caption h3 {
+  font-size: clamp(0.85rem, 3.6cqw, 1.18rem);
+  line-height: 1.08;
+  margin-bottom: 0.12rem;
+}
+
+.tv-set .tv-screen.is-filled .tv-caption .tv-kicker,
+.tv-set .tv-screen.is-poster .tv-caption .tv-kicker {
+  font-size: clamp(0.52rem, 1.9cqw, 0.66rem);
+  margin-bottom: 0.1rem;
+}
+
+.tv-set .tv-screen.is-filled .tv-caption .tv-synopsis,
+.tv-set .tv-screen.is-poster .tv-caption .tv-synopsis {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   max-width: none;
-  font-size: clamp(0.74rem, 3.2cqw, 1.25rem);
-  line-height: 1.35;
+  font-size: clamp(0.64rem, 2.6cqw, 0.98rem);
+  line-height: 1.25;
 }
 
 .tv-set .tv-screen.is-filled .tv-caption .tv-meta,
-.tv-set .tv-screen.is-filled .tv-caption .tv-credit {
-  font-size: clamp(0.68rem, 2.3cqw, 0.9rem);
+.tv-set .tv-screen.is-filled .tv-caption .tv-credit,
+.tv-set .tv-screen.is-poster .tv-caption .tv-meta,
+.tv-set .tv-screen.is-poster .tv-caption .tv-credit {
+  font-size: clamp(0.58rem, 2.2cqw, 0.84rem);
+  line-height: 1.22;
 }
 
 .tv-caption.is-title-in-art h3 {
   display: none;
 }
 
-/* The Guardian wordmark rides in the corner of the Guardian Docs stills. */
-.book-still .guardian-badge {
-  position: absolute;
-  top: 4%;
-  left: 3%;
-  z-index: 3;
-  width: min(34%, 10rem);
-  padding: 0.45em 0.65em;
-  background: #fff;
-  border-radius: 3px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
-  pointer-events: none;
-  line-height: 0;
+/* The Guardian wordmark sits in the caption strip, never over the picture. */
+.tv-guardian-logo {
+  display: none;
 }
 
-.book-still .guardian-badge img,
-.tv-set .tv-screen .tv-media .book-still .guardian-badge img {
-  position: static;
+.tv-caption.has-guardian .tv-guardian-logo {
   display: block;
-  width: 100%;
+  position: absolute;
+  top: min(8px, 7cqh);
+  right: clamp(0.5rem, 4cqw, 1rem);
+  width: clamp(4.6rem, 17cqw, 6.8rem);
   height: auto;
-  max-width: none;
-  max-height: none;
-  background: transparent;
-  object-fit: fill;
+  padding: 0.28rem 0.45rem;
+  background: #fff;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+
+.tv-set .tv-screen.is-filled .tv-caption.has-guardian,
+.tv-set .tv-screen.is-poster .tv-caption.has-guardian {
+  padding-right: clamp(5.4rem, 21cqw, 7.6rem);
 }
 
 @media (max-width: 640px) {
@@ -5962,8 +6015,8 @@ body {
     padding: 1.5rem 0.8rem 0.55rem;
   }
 
-  .tv-screen:not(.is-filled) .tv-caption .tv-meta,
-  .tv-screen:not(.is-filled) .tv-caption .tv-credit {
+  .tv-screen:not(.is-filled):not(.is-poster) .tv-caption .tv-meta,
+  .tv-screen:not(.is-filled):not(.is-poster) .tv-caption .tv-credit {
     display: none;
   }
 }

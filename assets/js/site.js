@@ -265,6 +265,7 @@
               titleInImage: true,
               captionBelow: true,
               imageAspect: "696 / 1024",
+              screenFit: "poster",
               position: "center 58%"
             },
           ]
@@ -343,10 +344,10 @@
               year: "2020",
               credit: "Producer / Director: Bob Marsdan, Luke Williams",
               meta: "October Films · Channel 5 · 2020",
-              image: "assets/thumbs/the-secret-life-of-lighthouses.jpg",
+              image: "assets/thumbs/the-secret-life-of-lighthouses-clean.jpg",
               titleInImage: true,
               captionBelow: true,
-              imageAspect: "1280 / 720"
+              imageAspect: "1216 / 656"
             },
             {
               title: "Around the World by Train with Sir Tony Robinson",
@@ -490,12 +491,6 @@
               imageAspect: "1024 / 576"
             },
             {
-              divider: true,
-              title: "Guardian Docs",
-              synopsis: "Three documentaries for The Guardian — Heathrow 13, From Bronx to Yale and This Changes Everything.",
-              image: "assets/thumbs/guardian-docs.jpg"
-            },
-            {
               title: "Heathrow 13",
               synopsis: "Thirteen activists who staged a peaceful Heathrow runway protest — and faced jail as climate protesters.",
               company: "The Guardian",
@@ -516,9 +511,9 @@
               year: "2015",
               credit: "Producer / Director: Charlie Phillips",
               meta: "The Guardian · Guardian Docs · 2015",
-              image: "assets/thumbs/from-bronx-to-yale.jpg",
+              image: "assets/thumbs/from-bronx-to-yale-clean.jpg",
               captionBelow: true,
-              imageAspect: "1280 / 720",
+              imageAspect: "1228 / 668",
               guardian: true
             },
             {
@@ -546,7 +541,8 @@
               image: "assets/thumbs/oklahoma-s-deadliest-tornado.jpg",
               titleInImage: true,
               captionBelow: true,
-              imageAspect: "768 / 1024"
+              imageAspect: "768 / 1024",
+              screenFit: "poster"
             },
             {
               title: "Don't Get Done Get Dom",
@@ -594,7 +590,7 @@
             {
               title: "Silence",
               synopsis: "Short selected for the Cannes Cinéfondation.",
-              company: "Film school",
+              company: "Tel Aviv University",
               channel: "Cinéfondation, Cannes",
               year: "2008",
               credit: "A film by Hadar Morag · Official selection, Cinéfondation, Festival de Cannes",
@@ -607,7 +603,7 @@
             {
               title: "Pinhas",
               synopsis: "Student Academy Awards finalist short.",
-              company: "Film school",
+              company: "Tel Aviv University",
               channel: "Student Academy Awards",
               year: "2009",
               credit: "A film by Pini Tavger · Finalist, Student Academy Awards",
@@ -782,7 +778,8 @@
           captionBelow: !!item.captionBelow,
           imageAspect: item.imageAspect || "",
           keepGenre: !!item.keepGenre,
-          guardian: !!item.guardian
+          guardian: !!item.guardian,
+          screenFit: item.screenFit || ""
         });
       });
     });
@@ -935,14 +932,8 @@
       img.style.objectPosition = page.position;
     }
     wrap.appendChild(img);
-    if (page && page.guardian) {
-      var badge = document.createElement("span");
-      badge.className = "guardian-badge";
-      var badgeImg = document.createElement("img");
-      badgeImg.src = "assets/guardian-logo.svg";
-      badgeImg.alt = "The Guardian";
-      badge.appendChild(badgeImg);
-      wrap.appendChild(badge);
+    if (page && page.image) {
+      wrap.style.setProperty("--still-bg", 'url("' + new URL(page.image, document.baseURI).href + '")');
     }
     return wrap;
   }
@@ -1111,9 +1102,14 @@
     if (tvCaption) {
       tvCaption.hidden = !!page.divider;
       tvCaption.classList.toggle("is-title-in-art", !!page.titleInImage);
+      tvCaption.classList.toggle("has-guardian", !!page.guardian);
     }
+    var guardianLogo = document.getElementById("tv-guardian-logo");
+    if (guardianLogo) guardianLogo.hidden = !page.guardian;
     if (tvScreen) {
-      tvScreen.classList.toggle("is-filled", page.captionBelow);
+      var posterFit = page.captionBelow && page.screenFit === "poster";
+      tvScreen.classList.toggle("is-poster", posterFit);
+      tvScreen.classList.toggle("is-filled", page.captionBelow && !posterFit);
       tvScreen.style.setProperty("--tv-media-aspect", page.imageAspect);
     }
     var now = document.getElementById("tv-now");
