@@ -69,7 +69,7 @@
               image: "assets/thumbs/dogs-real.jpg",
               titleInImage: true,
               captionBelow: true,
-              imageAspect: "4 / 3"
+              imageAspect: "16 / 9"
             },
             {
               title: "The Accused",
@@ -541,7 +541,7 @@
               image: "assets/thumbs/oklahoma-s-deadliest-tornado.jpg",
               titleInImage: true,
               captionBelow: true,
-              imageAspect: "768 / 1024",
+              imageAspect: "768 / 982",
               screenFit: "poster"
             },
             {

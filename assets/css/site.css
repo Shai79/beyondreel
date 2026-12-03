@@ -4204,7 +4204,6 @@ button.door {
 
 .tv-media .book-still img {
   object-fit: contain !important;
-  object-position: center !important;
   background: #000;
 }
 
@@ -5730,7 +5729,7 @@ body {
   height: auto;
   max-width: 100%;
   max-height: 100%;
-  object-position: center top !important;
+  object-fit: cover !important;
 }
 
 .tv-set .tv-screen .tv-media .book-still--divider img {
@@ -5844,7 +5843,6 @@ body {
   width: 100%;
   height: 100%;
   background: transparent;
-  object-position: center !important;
 }
 
 /* Poster mode: portrait posters stay whole, words underneath. */
@@ -6019,4 +6017,127 @@ body {
   .tv-screen:not(.is-filled):not(.is-poster) .tv-caption .tv-credit {
     display: none;
   }
+}
+
+/* ============ books53: picture fills the glass; words live under the TV ============ */
+/* No caption strip inside the screen, no blurred fill: media takes the whole glass. */
+.tv-set .tv-screen.is-filled,
+.tv-set .tv-screen.is-poster {
+  display: block;
+}
+
+.tv-set .tv-screen.is-filled .tv-media,
+.tv-set .tv-screen.is-poster .tv-media,
+.tv-set .tv-screen .tv-media {
+  position: absolute;
+  inset: 0;
+  flex: none;
+  align-self: auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+  aspect-ratio: auto;
+}
+
+.tv-set .tv-screen.is-filled .tv-media .book-still::before {
+  display: none;
+}
+
+.tv-set .tv-screen .tv-media .book-still img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+
+/* No scanlines on the glass — just the vignette. */
+.tv-screen::before {
+  background: radial-gradient(115% 100% at 50% 45%, transparent 58%, rgba(0, 0, 0, 0.32) 100%);
+}
+
+/* Synopsis under the TV, on the stage — nothing over the picture. */
+.tv-main > .tv-caption {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  align-self: center;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0 1rem;
+  background: none;
+  pointer-events: auto;
+  text-align: left;
+}
+
+.tv-main > .tv-caption[hidden] {
+  display: none;
+}
+
+.tv-main > .tv-caption .tv-kicker {
+  font-size: 0.66rem;
+  margin-bottom: 0.2rem;
+}
+
+.tv-main > .tv-caption h3 {
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+  line-height: 1.12;
+  margin-bottom: 0.25rem;
+  text-shadow: none;
+  color: #fff8ea;
+}
+
+/* Under the TV the title heads the synopsis block — it is not a duplicate here. */
+.tv-main > .tv-caption.is-title-in-art h3 {
+  display: block;
+}
+
+.tv-main > .tv-caption .tv-synopsis {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 62ch;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgba(244, 234, 216, 0.9);
+}
+
+.tv-main > .tv-caption .tv-meta,
+.tv-main > .tv-caption .tv-credit {
+  font-size: 0.8rem;
+  color: rgba(244, 234, 216, 0.66);
+}
+
+.tv-main > .tv-caption.has-guardian {
+  padding-right: 6.4rem;
+}
+
+.tv-main > .tv-caption.has-guardian .tv-guardian-logo {
+  display: block;
+  position: absolute;
+  top: 0.1rem;
+  right: 0.25rem;
+  width: 5.4rem;
+  height: auto;
+  padding: 0.3rem 0.45rem;
+  background: #fff;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+
+/* Make room for the words: the set shrinks a touch and centres with its caption. */
+.book-portfolio[data-catalog="cutting"] .tv-set {
+  height: auto;
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-main {
+  justify-content: center;
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-bezel {
+  width: min(100%, calc((100dvh - 2 * var(--tv-inset) - 9rem) * (966 / 852)));
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-main > .tv-caption {
+  width: min(100%, calc((100dvh - 2 * var(--tv-inset) - 9rem) * (966 / 852)));
 }
