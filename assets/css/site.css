@@ -5729,7 +5729,7 @@ body {
   height: auto;
   max-width: 100%;
   max-height: 100%;
-  object-fit: cover !important;
+  object-fit: contain !important;
 }
 
 .tv-set .tv-screen .tv-media .book-still--divider img {
@@ -6140,4 +6140,53 @@ body {
 
 .book-portfolio[data-catalog="cutting"] .tv-main > .tv-caption {
   width: min(100%, calc((100dvh - 2 * var(--tv-inset) - 9rem) * (966 / 852)));
+}
+
+/* ============ books54: the picture IS the screen — full stage, whole image, square corners ============ */
+.tv-view .tv-frame-img,
+.tv-view .tv-brand,
+.tv-view .tv-stand,
+.tv-view .tv-knob {
+  display: none;
+}
+
+.tv-view .tv-set {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+
+.tv-view .tv-bezel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.tv-view .tv-set .tv-screen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  background: #000;
+  box-shadow: none;
+}
+
+.tv-view .tv-screen::before,
+.tv-view .tv-screen::after {
+  display: none;
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-bezel {
+  width: 100%;
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-main > .tv-caption {
+  width: 100%;
 }
