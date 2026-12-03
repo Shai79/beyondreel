@@ -5099,13 +5099,13 @@ button.door {
 
 /* Trial: film-collage hero background */
 .hero-photo-field img {
-  opacity: 0.62;
+  opacity: 1;
   object-position: center 45%;
-  filter: saturate(0.95) contrast(1.03);
+  filter: saturate(0.98) contrast(1.02) brightness(1.05);
 }
 
 .hero-atmosphere {
   background:
-    linear-gradient(180deg, rgba(7, 17, 31, 0.42) 0%, rgba(7, 17, 31, 0.2) 35%, rgba(7, 17, 31, 0.72) 100%),
-    radial-gradient(ellipse 60% 50% at 50% 35%, rgba(201, 162, 74, 0.14), transparent 70%);
+    linear-gradient(180deg, rgba(7, 17, 31, 0.16) 0%, rgba(7, 17, 31, 0.04) 40%, rgba(7, 17, 31, 0.52) 100%),
+    radial-gradient(ellipse 60% 50% at 50% 35%, rgba(201, 162, 74, 0.1), transparent 70%);
 }
