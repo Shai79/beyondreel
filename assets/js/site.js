@@ -24,6 +24,9 @@
   var tvGuideGrid = document.getElementById("tv-guide-grid");
   var tvBug = document.getElementById("tv-bug");
   var tvTimer = null;
+  var aiView = document.getElementById("ai-view");
+  var aiPlayer = document.getElementById("ai-player");
+  var aiTabs = document.getElementById("ai-tabs");
   var activeCatalog = "blink";
   var bookIndex = 0;
   var lastFocus = null;
@@ -698,7 +701,8 @@
           String(offset + i + 1).padStart(2, "0") +
           "</span>";
         btn.addEventListener("click", function () {
-          enterFlip(Number(btn.getAttribute("data-book-index")));
+          if (activeCatalog === "cutting") enterTV(Number(btn.getAttribute("data-book-index")));
+          else enterAI(Number(btn.getAttribute("data-book-index")));
         });
         li.appendChild(btn);
         indexList.appendChild(li);
@@ -867,6 +871,7 @@
     if (indexView) indexView.hidden = false;
     if (flipView) flipView.hidden = true;
     if (tvView) tvView.hidden = true;
+    if (aiView) aiView.hidden = true;
     if (bookControls) bookControls.hidden = true;
     if (bookVolume) bookVolume.classList.remove("is-flipping", "is-open-cover");
   }
@@ -911,6 +916,7 @@
     var page = pages[bookIndex];
     if (tvPlayer) {
       stopMedia(tvPlayer);
+    stopMedia(aiPlayer);
       tvPlayer.innerHTML = "";
       tvPlayer.appendChild(renderMedia(page));
     }
@@ -1005,12 +1011,125 @@
     if (heroTvEl) heroTvEl.addEventListener("pointerenter", stopHeroAuto);
   }
 
+  /* Hero AI screen: cycle the AI work; screen opens the AI portfolio there */
+  var heroAiImg = document.getElementById("hero-ai-img");
+  var heroAiBug = document.getElementById("hero-ai-bug");
+  var heroAiTitle = document.getElementById("hero-ai-title");
+  var heroAiPages = flatten(catalogs.blink);
+  var heroAiIndex = 0;
+  var heroAiTimer = null;
+
+  function setHeroAi(index) {
+    if (!heroAiPages.length) return;
+    heroAiIndex = ((index % heroAiPages.length) + heroAiPages.length) % heroAiPages.length;
+    var page = heroAiPages[heroAiIndex];
+    if (heroAiImg) heroAiImg.src = page.image;
+    if (heroAiBug) heroAiBug.textContent = "AI · " + String(heroAiIndex + 1).padStart(2, "0");
+    if (heroAiTitle) heroAiTitle.textContent = page.title;
+  }
+
+  function stopHeroAiAuto() {
+    if (heroAiTimer) {
+      window.clearInterval(heroAiTimer);
+      heroAiTimer = null;
+    }
+  }
+
+  document.querySelectorAll("[data-hero-ai-ch]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      stopHeroAiAuto();
+      setHeroAi(heroAiIndex + Number(btn.getAttribute("data-hero-ai-ch") || 1));
+    });
+  });
+
+  document.querySelectorAll("[data-hero-ai-open]").forEach(function (btn) {
+    btn.addEventListener("click", function (event) {
+      event.preventDefault();
+      stopHeroAiAuto();
+      openBook("blink", heroAiIndex);
+    });
+  });
+
+  if (heroAiImg && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroAiTimer = window.setInterval(function () {
+      if (document.body.classList.contains("book-open")) return;
+      setHeroAi(heroAiIndex + 1);
+    }, 5200);
+    var heroAiEl = document.getElementById("hero-ai");
+    if (heroAiEl) heroAiEl.addEventListener("pointerenter", stopHeroAiAuto);
+  }
+
   function nextChannel() {
     switchChannelTo(bookIndex + 1);
   }
 
   function prevChannel() {
     switchChannelTo(bookIndex - 1);
+  }
+
+  /* AI portfolio: the futuristic screen (no book) */
+  function buildAiTabs() {
+    if (!aiTabs) return;
+    aiTabs.innerHTML = "";
+    pages.forEach(function (page, i) {
+      var tab = document.createElement("button");
+      tab.type = "button";
+      tab.className = "ai-tab" + (i === bookIndex ? " is-active" : "");
+      tab.textContent = page.title;
+      tab.addEventListener("click", function () {
+        setAiPage(i);
+      });
+      aiTabs.appendChild(tab);
+    });
+  }
+
+  function setAiPage(index) {
+    if (!pages.length) return;
+    bookIndex = ((index % pages.length) + pages.length) % pages.length;
+    var page = pages[bookIndex];
+    if (tvPlayer) stopMedia(tvPlayer);
+    if (bookPlayer) stopMedia(bookPlayer);
+    if (aiPlayer) {
+      stopMedia(aiPlayer);
+      aiPlayer.innerHTML = "";
+      aiPlayer.appendChild(renderMedia(page));
+    }
+    var setText = function (id, value) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = value || "";
+    };
+    setText("ai-kicker", page.chapter);
+    setText("ai-title", page.title);
+    setText("ai-synopsis", page.synopsis);
+    setText("ai-meta", pageMetaText(page));
+    setText("ai-credit", page.credit);
+    setText("ai-count", String(bookIndex + 1).padStart(2, "0") + " / " + String(pages.length).padStart(2, "0"));
+    if (aiTabs) {
+      aiTabs.querySelectorAll(".ai-tab").forEach(function (tab, i) {
+        tab.classList.toggle("is-active", i === bookIndex);
+      });
+    }
+  }
+
+  function enterAI(index) {
+    if (!pages.length) return;
+    if (stage) stage.setAttribute("data-view", "ai");
+    if (indexView) indexView.hidden = true;
+    if (flipView) flipView.hidden = true;
+    if (tvView) tvView.hidden = true;
+    if (bookControls) bookControls.hidden = true;
+    if (aiView) aiView.hidden = false;
+    if (bookVolume) bookVolume.classList.remove("is-flipping", "is-open-cover");
+    buildAiTabs();
+    setAiPage(typeof index === "number" && !isNaN(index) ? index : 0);
+  }
+
+  function nextAi() {
+    setAiPage(bookIndex + 1);
+  }
+
+  function prevAi() {
+    setAiPage(bookIndex - 1);
   }
 
   function enterTV(index) {
@@ -1021,6 +1140,8 @@
     if (stage) stage.setAttribute("data-view", "tv");
     if (indexView) indexView.hidden = true;
     if (flipView) flipView.hidden = true;
+    if (aiView) aiView.hidden = true;
+    if (aiPlayer) stopMedia(aiPlayer);
     if (bookControls) bookControls.hidden = true;
     if (tvView) tvView.hidden = false;
     if (tvGuide) tvGuide.hidden = true;
@@ -1042,6 +1163,7 @@
     if (stage) stage.setAttribute("data-view", "flip");
     if (indexView) indexView.hidden = true;
     if (tvView) tvView.hidden = true;
+    if (aiView) aiView.hidden = true;
     if (flipView) flipView.hidden = false;
     if (bookControls) bookControls.hidden = false;
     if (bookVolume) {
@@ -1154,7 +1276,7 @@
     document.body.classList.add("book-open");
     var startIndex = typeof index === "number" && !isNaN(index) ? index : 0;
     if (activeCatalog === "cutting") enterTV(startIndex);
-    else enterFlip(startIndex);
+    else enterAI(startIndex);
     var closeBtn = book.querySelector(".book-close");
     if (closeBtn) closeBtn.focus();
   }
@@ -1174,6 +1296,7 @@
     if (bookPlayer) bookPlayer.innerHTML = "";
     if (underPlayer) underPlayer.innerHTML = "";
     if (tvPlayer) tvPlayer.innerHTML = "";
+    if (aiPlayer) aiPlayer.innerHTML = "";
     showIndex();
     if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
   }
@@ -1195,12 +1318,26 @@
   document.querySelectorAll("[data-book-start]").forEach(function (el) {
     el.addEventListener("click", function () {
       if (activeCatalog === "cutting") enterTV(0);
-      else enterFlip(0);
+      else enterAI(0);
     });
   });
 
   document.querySelectorAll("[data-book-index-view]").forEach(function (el) {
     el.addEventListener("click", showIndex);
+  });
+
+  document.querySelectorAll("[data-ai-next]").forEach(function (el) {
+    el.addEventListener("click", function (event) {
+      event.preventDefault();
+      nextAi();
+    });
+  });
+
+  document.querySelectorAll("[data-ai-prev]").forEach(function (el) {
+    el.addEventListener("click", function (event) {
+      event.preventDefault();
+      prevAi();
+    });
   });
 
   document.querySelectorAll("[data-tv-next]").forEach(function (el) {
@@ -1272,6 +1409,11 @@
       if (event.key === "g" || event.key === "G") {
         if (tvGuide) tvGuide.hidden = !tvGuide.hidden;
       }
+    }
+    if (stage && stage.getAttribute("data-view") === "ai") {
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") nextAi();
+      if (event.key === "ArrowLeft" || event.key === "ArrowUp") prevAi();
+      if (event.key === "i" || event.key === "I") showIndex();
     }
     if (stage && stage.getAttribute("data-view") === "flip") {
       if (event.key === "ArrowLeft") prevPage();

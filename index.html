@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=tv4">
+  <link rel="stylesheet" href="assets/css/site.css?v=tv5">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -71,16 +71,19 @@
         <h1 class="hero-name">Shai Rodogovsky</h1>
         <p class="hero-lead">Shai Rodogovsky — A Service provider of Visions</p>
 
-        <div class="hero-shelf" aria-label="Portfolio books">
+        <img class="hero-banner" src="assets/tv-ai-banner.jpg" alt="TV and AI — Shai Rodogovsky, a service provider of visions" width="714" height="234">
+
+        <div class="hero-shelf" aria-label="Portfolio: television and AI">
           <div class="hero-tv-wrap">
-            <div class="hero-tv" id="hero-tv">
-              <button class="hero-tv-screen" type="button" data-hero-tv-open aria-haspopup="dialog" aria-controls="book-portfolio" aria-label="Open The Cutting Edge television">
+            <div class="hero-vintage" id="hero-tv">
+              <img class="hero-vintage-frame" src="assets/vintage-tv.png" alt="" width="966" height="852">
+              <button class="hero-vintage-screen" type="button" data-hero-tv-open aria-haspopup="dialog" aria-controls="book-portfolio" aria-label="Open The Cutting Edge television">
                 <img id="hero-tv-img" src="assets/thumbs/wheeler.jpg" alt="" width="640" height="360">
                 <span class="hero-tv-bug" id="hero-tv-bug">CH 01</span>
               </button>
-              <div class="hero-tv-bar"><span>BEYOND · THE CUTTING EDGE</span><span class="hero-tv-led" aria-hidden="true"></span></div>
+              <button class="hero-knob hero-knob--next" type="button" data-hero-ch="1" aria-label="Next channel" title="Channel up"></button>
+              <button class="hero-knob hero-knob--prev" type="button" data-hero-ch="-1" aria-label="Previous channel" title="Channel down"></button>
             </div>
-            <div class="hero-tv-stand" aria-hidden="true"></div>
             <div class="hero-tv-controls">
               <button type="button" class="hero-tv-btn" data-hero-ch="-1" aria-label="Previous channel">CH −</button>
               <span class="hero-tv-title" id="hero-tv-title">Wheeler Dealers World Tour</span>
@@ -89,16 +92,21 @@
             <button class="shelf-book-cta hero-tv-cta" type="button" data-hero-tv-open>Switch on · The Cutting Edge →</button>
           </div>
 
-          <button class="shelf-book shelf-book--blink shelf-book--tilt" type="button" data-open-book="blink" aria-haspopup="dialog" aria-controls="book-portfolio" aria-label="Open In the Blink of AI">
-            <span class="shelf-book-3d" aria-hidden="true">
-              <span class="shelf-spine shelf-spine--blink"></span>
-              <span class="shelf-pages"></span>
-              <span class="shelf-cover">
-                <img src="assets/blink-face.jpg?v=7" alt="" width="900" height="1200">
-              </span>
-            </span>
-            <span class="shelf-book-cta">Open · In the Blink of AI →</span>
-          </button>
+          <div class="hero-ai-wrap">
+            <div class="hero-ai" id="hero-ai">
+              <img class="hero-ai-frame" src="assets/future-ai.jpg" alt="" width="589" height="541">
+              <button class="hero-ai-screen" type="button" data-hero-ai-open aria-haspopup="dialog" aria-controls="book-portfolio" aria-label="Open In the Blink of AI">
+                <img id="hero-ai-img" src="assets/thumbs/showreel.jpg" alt="" width="640" height="360">
+                <span class="hero-ai-bug" id="hero-ai-bug">AI · 01</span>
+              </button>
+            </div>
+            <div class="hero-tv-controls">
+              <button type="button" class="hero-tv-btn" data-hero-ai-ch="-1" aria-label="Previous AI screen">←</button>
+              <span class="hero-tv-title" id="hero-ai-title">Showreel</span>
+              <button type="button" class="hero-tv-btn" data-hero-ai-ch="1" aria-label="Next AI screen">→</button>
+            </div>
+            <button class="shelf-book-cta hero-tv-cta" type="button" data-hero-ai-open>Open · In the Blink of AI →</button>
+          </div>
         </div>
       </div>
 
@@ -140,6 +148,7 @@
               <div class="tv-main">
                 <div class="tv-set">
                   <div class="tv-bezel">
+                    <img class="tv-frame-img" src="assets/vintage-tv.png" alt="" aria-hidden="true" width="966" height="852">
                     <div class="tv-screen" id="tv-screen">
                       <div class="tv-media" id="tv-player"></div>
                       <div class="tv-static" id="tv-static" aria-hidden="true"></div>
@@ -156,6 +165,9 @@
                       <span>BEYOND · THE CUTTING EDGE</span>
                       <span class="tv-led"></span>
                     </div>
+                    <button class="tv-knob tv-knob--next" type="button" data-tv-next aria-label="Next channel" title="Channel up"></button>
+                    <button class="tv-knob tv-knob--prev" type="button" data-tv-prev aria-label="Previous channel" title="Channel down"></button>
+                    <button class="tv-knob tv-knob--guide" type="button" data-tv-guide aria-label="Channel guide" title="Channel guide"></button>
                   </div>
                   <div class="tv-stand" aria-hidden="true"></div>
                 </div>
@@ -175,6 +187,32 @@
                 <button type="button" class="tv-btn tv-btn--ch" data-tv-next aria-label="Next channel">CH +</button>
                 <p class="tv-now" id="tv-now"></p>
                 <p class="tv-hint">Click the screen for CH + · ↑ ↓ also switch</p>
+              </div>
+            </section>
+
+            <section class="ai-view" id="ai-view" hidden aria-label="AI portfolio">
+              <div class="ai-main">
+                <div class="ai-panel">
+                  <div class="ai-screen" id="ai-screen">
+                    <div class="tv-media ai-media" id="ai-player"></div>
+                    <div class="ai-hud" aria-hidden="true"><span>IN THE BLINK OF AI</span><span id="ai-count">01 / 08</span></div>
+                  </div>
+                </div>
+                <div class="ai-tabs" id="ai-tabs" aria-label="AI screens"></div>
+                <div class="tv-info ai-info">
+                  <p class="tv-kicker" id="ai-kicker"></p>
+                  <h3 id="ai-title"></h3>
+                  <p class="tv-synopsis" id="ai-synopsis"></p>
+                  <p class="tv-meta" id="ai-meta"></p>
+                  <p class="tv-credit" id="ai-credit"></p>
+                </div>
+              </div>
+              <div class="tv-remote ai-remote" aria-label="AI controls">
+                <p class="tv-remote-label">Screens</p>
+                <button type="button" class="tv-btn" data-ai-prev>← Prev</button>
+                <button type="button" class="tv-btn" data-ai-next>Next →</button>
+                <button type="button" class="tv-btn" data-book-index-view>Contents</button>
+                <p class="tv-hint">← → switch screens</p>
               </div>
             </section>
 
@@ -286,6 +324,6 @@
     <p>© 2026 Shai Rodogovsky · Rodofilms Ltd</p>
   </footer>
 
-  <script src="assets/js/site.js?v=tv4" defer></script>
+  <script src="assets/js/site.js?v=tv5" defer></script>
 </body>
 </html>
