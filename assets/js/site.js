@@ -69,8 +69,7 @@
               image: "assets/thumbs/dogs-real.jpg",
               titleInImage: true,
               captionBelow: true,
-              imageAspect: "16 / 9",
-              position: "left center"
+              imageAspect: "16 / 9"
             },
             {
               title: "The Accused",
@@ -148,6 +147,7 @@
               meta: "Avalon Media · Channel 4 · 2022",
               image: "assets/thumbs/dirty-house-rescue-queens-of-clean.jpg",
               captionBelow: true,
+              screenFit: "fill",
               imageAspect: "24 / 7"
             },
             {
@@ -1111,6 +1111,7 @@
       var posterFit = page.captionBelow && page.screenFit === "poster";
       tvScreen.classList.toggle("is-poster", posterFit);
       tvScreen.classList.toggle("is-filled", page.captionBelow && !posterFit);
+      tvScreen.classList.toggle("is-cover", page.screenFit === "fill");
       tvScreen.style.setProperty("--tv-media-aspect", page.imageAspect);
     }
     var now = document.getElementById("tv-now");

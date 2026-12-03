@@ -6291,7 +6291,32 @@ body {
   width: min(100%, calc((100dvh - 2 * var(--tv-inset)) * (966 / 852)));
 }
 
-/* The picture fills its frame edge-to-edge — no blur, no floating. */
+/* The whole picture sits in its frame — nothing cropped, no blur, no floating. */
 .tv-set .tv-screen.is-filled .tv-media .book-still img {
+  object-fit: contain !important;
+}
+
+/* ============ books57: knobs on the painted knobs; the one banner still fills its frame ============ */
+.tv-set .tv-screen.is-filled.is-cover .tv-media .book-still img {
   object-fit: cover !important;
+}
+
+.tv-knob {
+  left: 87.6%;
+  width: 16.5%;
+}
+
+.tv-knob--next {
+  left: 87.4%;
+  top: 23.9%;
+}
+
+.tv-knob--prev {
+  left: 87.9%;
+  top: 37.9%;
+}
+
+.tv-knob--guide {
+  left: 87.6%;
+  top: 51.4%;
 }
