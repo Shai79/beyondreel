@@ -1143,7 +1143,78 @@
     if (bookVolume) bookVolume.classList.remove("is-flipping", "is-open-cover");
     buildAiTabs();
     setAiPage(typeof index === "number" && !isNaN(index) ? index : 0);
+    fitAiScreen();
   }
+
+  /* AI screen: warp the media layer onto the holographic panel (measured quad) */
+  var aiDeviceEl = document.querySelector(".ai-device");
+  var aiScreenEl = document.getElementById("ai-screen");
+  var AI_QUAD = [
+    [0.15, 0.092],
+    [0.848, 0.152],
+    [0.8, 0.64],
+    [0.108, 0.642]
+  ];
+
+  function solveHomography(src, dst) {
+    var A = [];
+    var b = [];
+    for (var i = 0; i < 4; i++) {
+      var x = src[i][0];
+      var y = src[i][1];
+      var X = dst[i][0];
+      var Y = dst[i][1];
+      A.push([x, y, 1, 0, 0, 0, -X * x, -X * y]);
+      b.push(X);
+      A.push([0, 0, 0, x, y, 1, -Y * x, -Y * y]);
+      b.push(Y);
+    }
+    for (var c = 0; c < 8; c++) {
+      var piv = c;
+      for (var r = c + 1; r < 8; r++) {
+        if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
+      }
+      var tmpA = A[c];
+      A[c] = A[piv];
+      A[piv] = tmpA;
+      var tmpB = b[c];
+      b[c] = b[piv];
+      b[piv] = tmpB;
+      for (var r2 = 0; r2 < 8; r2++) {
+        if (r2 === c) continue;
+        var f = A[r2][c] / A[c][c];
+        for (var k = c; k < 8; k++) A[r2][k] -= f * A[c][k];
+        b[r2] -= f * b[c];
+      }
+    }
+    var h = b.map(function (v, i) {
+      return v / A[i][i];
+    });
+    return [h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7], 1];
+  }
+
+  function fitAiScreen() {
+    if (!aiDeviceEl || !aiScreenEl) return;
+    var W = aiDeviceEl.clientWidth;
+    var H = aiDeviceEl.clientHeight;
+    if (!W || !H) return;
+    var src = [
+      [0, 0],
+      [W, 0],
+      [W, H],
+      [0, H]
+    ];
+    var dst = AI_QUAD.map(function (q) {
+      return [q[0] * W, q[1] * H];
+    });
+    var m = solveHomography(src, dst);
+    aiScreenEl.style.transform =
+      "matrix3d(" +
+      [m[0], m[3], 0, m[6], m[1], m[4], 0, m[7], 0, 0, 1, 0, m[2], m[5], 0, m[8]].join(",") +
+      ")";
+  }
+
+  window.addEventListener("resize", fitAiScreen);
 
   function nextAi() {
     setAiPage(bookIndex + 1);
@@ -1296,7 +1367,8 @@
     book.hidden = false;
     document.body.classList.add("book-open");
     var startIndex = typeof index === "number" && !isNaN(index) ? index : 0;
-    enterFlip(startIndex);
+    if (activeCatalog === "cutting") enterTV(startIndex);
+    else enterAI(startIndex);
     var closeBtn = book.querySelector(".book-close");
     if (closeBtn) closeBtn.focus();
   }
@@ -1343,6 +1415,19 @@
 
   document.querySelectorAll("[data-book-index-view]").forEach(function (el) {
     el.addEventListener("click", showIndex);
+  });
+
+  document.querySelectorAll("[data-book-view]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      enterFlip(bookIndex);
+    });
+  });
+
+  document.querySelectorAll("[data-screen-view]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      if (activeCatalog === "cutting") enterTV(bookIndex);
+      else enterAI(bookIndex);
+    });
   });
 
   document.querySelectorAll("[data-ai-next]").forEach(function (el) {

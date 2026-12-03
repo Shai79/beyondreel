@@ -5591,3 +5591,87 @@ body {
     justify-content: center;
   }
 }
+
+/* ============ Screen views: media masked into the TV & the AI panel ============ */
+/* TV aperture — measured on the glass of vintage-tv.png */
+.tv-set .tv-screen {
+  left: 14.7%;
+  top: 13.5%;
+  width: 64.4%;
+  height: 58.2%;
+  border-radius: 9% / 13%;
+  background: radial-gradient(120% 90% at 50% 42%, #17181a 0%, #060607 78%);
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.85),
+    inset 0 0 46px rgba(0, 0, 0, 0.6);
+}
+
+.tv-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(115% 100% at 50% 45%, transparent 58%, rgba(0, 0, 0, 0.32) 100%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 4px);
+}
+
+/* AI: holographic panel device; the screen layer is warped by JS onto the panel */
+.ai-device {
+  position: relative;
+  width: min(720px, 100%);
+  margin-inline: auto;
+}
+
+.ai-device-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.55),
+    0 0 44px rgba(80, 200, 255, 0.12);
+}
+
+.ai-screen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  transform-origin: 0 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #020608;
+}
+
+.ai-screen .book-still {
+  position: absolute;
+  inset: 0;
+}
+
+.ai-screen .book-still img,
+.ai-screen .book-still video,
+.ai-screen .book-still iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ai-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(170, 225, 255, 0.1), transparent 38%),
+    repeating-linear-gradient(0deg, rgba(120, 200, 255, 0.035) 0 2px, transparent 2px 4px);
+}
+
+.ai-hud {
+  z-index: 4;
+}

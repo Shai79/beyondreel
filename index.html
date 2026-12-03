@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=books36">
+  <link rel="stylesheet" href="assets/css/site.css?v=books37">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -165,6 +165,7 @@
                 <div class="tv-ch-display" aria-live="polite"><span>CH</span><strong id="tv-ch-num">01</strong></div>
                 <button type="button" class="tv-btn tv-btn--ch" data-tv-prev aria-label="Previous channel">CH −</button>
                 <button type="button" class="tv-btn tv-btn--ch" data-tv-next aria-label="Next channel">CH +</button>
+                <button type="button" class="tv-btn" data-book-view>Book view</button>
                 <p class="tv-now" id="tv-now"></p>
                 <p class="tv-hint">Click the screen for CH + · ↑ ↓ also switch</p>
               </div>
@@ -172,9 +173,11 @@
 
             <section class="ai-view" id="ai-view" hidden aria-label="AI portfolio">
               <div class="ai-main">
-                <div class="ai-panel">
+                <div class="ai-device">
+                  <img class="ai-device-img" src="assets/future-ai.jpg" alt="" aria-hidden="true" width="589" height="541">
                   <div class="ai-screen" id="ai-screen">
                     <div class="tv-media ai-media" id="ai-player"></div>
+                    <div class="ai-sheen" aria-hidden="true"></div>
                     <div class="ai-hud" aria-hidden="true"><span>IN THE BLINK OF AI</span><span id="ai-count">01 / 08</span></div>
                   </div>
                 </div>
@@ -191,6 +194,7 @@
                 <p class="tv-remote-label">Screens</p>
                 <button type="button" class="tv-btn" data-ai-prev>← Prev</button>
                 <button type="button" class="tv-btn" data-ai-next>Next →</button>
+                <button type="button" class="tv-btn" data-book-view>Book view</button>
                 <button type="button" class="tv-btn" data-book-index-view>Contents</button>
                 <p class="tv-hint">← → switch screens</p>
               </div>
@@ -235,6 +239,7 @@
               <button type="button" class="book-arrow book-arrow--next" data-book-next aria-label="Next page">›</button>
               <div class="book-onpage-bar" id="book-controls">
                 <button type="button" class="book-nav" data-book-index-view>Contents</button>
+                <button type="button" class="book-nav" data-screen-view>Screen view</button>
               </div>
             </section>
           </div>
@@ -311,6 +316,6 @@
     <p>© 2026 Shai Rodogovsky · Rodofilms Ltd</p>
   </footer>
 
-  <script src="assets/js/site.js?v=books36" defer></script>
+  <script src="assets/js/site.js?v=books37" defer></script>
 </body>
 </html>
