@@ -5043,3 +5043,7 @@ button.door {
 .hero-ai-wrap .hero-tv-title {
   max-width: 100%;
 }
+
+.hero-banner {
+  width: min(900px, 96%);
+}
