@@ -5796,15 +5796,59 @@ body {
   object-fit: contain;
 }
 
-/* Full poster, pinned to the top of the glass. The name is already in the artwork. */
+/* Poster on top. The words start on the next line, with no empty band between them. */
+.tv-set .tv-screen.is-filled {
+  display: flex;
+  flex-direction: column;
+  background: #000;
+}
+
+.tv-set .tv-screen.is-filled .tv-media {
+  position: relative;
+  inset: auto;
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.tv-set .tv-screen.is-filled .tv-media .book-still {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+
 .tv-set .tv-screen.is-filled .tv-media .book-still img {
-  object-fit: contain !important;
-  object-position: center top !important;
+  object-fit: cover !important;
+  object-position: center center !important;
 }
 
 .tv-set .tv-screen.is-filled .tv-caption {
-  padding-top: 0.7rem;
-  background: linear-gradient(180deg, rgba(3, 3, 4, 0) 0%, rgba(3, 3, 4, 0.92) 28%);
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 0.55rem 0.9rem 0.4rem;
+  background: #000;
+}
+
+.tv-set .tv-screen.is-filled .tv-caption .tv-synopsis {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  max-width: none;
+  font-size: clamp(0.92rem, 1.45vw, 1.12rem);
+  line-height: 1.32;
+}
+
+.tv-set .tv-screen.is-filled .tv-caption .tv-meta,
+.tv-set .tv-screen.is-filled .tv-caption .tv-credit {
+  font-size: clamp(0.78rem, 1.15vw, 0.9rem);
 }
 
 .tv-caption.is-title-in-art .tv-kicker,
