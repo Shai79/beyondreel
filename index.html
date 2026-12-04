@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=books64">
+  <link rel="stylesheet" href="assets/css/site.css?v=books67">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -128,7 +128,15 @@
               <div class="tv-main">
                 <div class="tv-set">
                   <div class="tv-bezel">
-                    <img class="tv-frame-img" src="assets/vintage-tv-screenhole.png?v=books64" alt="" aria-hidden="true" width="1152" height="864">
+                    <img class="tv-card-img" id="tv-card" src="assets/tv-cards/01-wheeler-dealers-world-tour.png" alt="" width="1024" height="576">
+                    <div class="tv-guide" id="tv-guide" hidden>
+                        <div class="tv-guide-head">
+                          <span>Channel guide</span>
+                          <button type="button" class="tv-guide-close" data-tv-guide aria-label="Close channel guide">×</button>
+                        </div>
+                        <div class="tv-guide-grid" id="tv-guide-grid"></div>
+                      </div>
+                    <img class="tv-frame-img" src="assets/vintage-tv-screenhole.png?v=books67" alt="" aria-hidden="true" width="1152" height="864" hidden>
                     <div class="tv-screen" id="tv-screen">
                       <div class="tv-media" id="tv-player"></div>
                       <div class="tv-caption" id="tv-caption">
@@ -141,13 +149,7 @@
                       </div>
                       <div class="tv-static" id="tv-static" aria-hidden="true"></div>
                       <div class="tv-bug" id="tv-bug" aria-hidden="true">CH 01</div>
-                      <div class="tv-guide" id="tv-guide" hidden>
-                        <div class="tv-guide-head">
-                          <span>Channel guide</span>
-                          <button type="button" class="tv-guide-close" data-tv-guide aria-label="Close channel guide">×</button>
-                        </div>
-                        <div class="tv-guide-grid" id="tv-guide-grid"></div>
-                      </div>
+                      
                     </div>
                     <div class="tv-brand" aria-hidden="true">
                       <span>BEYOND · THE CUTTING EDGE</span>
@@ -324,6 +326,6 @@
     <p>© 2026 Shai Rodogovsky · Rodofilms Ltd</p>
   </footer>
 
-  <script src="assets/js/site.js?v=books64" defer></script>
+  <script src="assets/js/site.js?v=books67" defer></script>
 </body>
 </html>

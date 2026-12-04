@@ -35,6 +35,55 @@
   var drag = null;
   var flipTimer = null;
 
+  
+  var TV_CARDS = [
+  "assets/tv-cards/01-wheeler-dealers-world-tour.png",
+  "assets/tv-cards/02-dogs-behaving-very-badly.png",
+  "assets/tv-cards/03-the-accused.png",
+  "assets/tv-cards/04-ten-steps-to-disaster.png",
+  "assets/tv-cards/05-escape-to-the-ch-teau.png",
+  "assets/tv-cards/06-the-dog-hospital-with-graeme-hall.png",
+  "assets/tv-cards/07-million-pound-motorhomes.png",
+  "assets/tv-cards/08-dirty-house-rescue-queens-of-clean.png",
+  "assets/tv-cards/09-the-real-marigold-hotel.png",
+  "assets/tv-cards/10-the-great-hotel-escape.png",
+  "assets/tv-cards/11-eating-with-my-ex.png",
+  "assets/tv-cards/12-sarah-beeny-s-renovate-don-t-relocate.png",
+  "assets/tv-cards/13-john-torode-s-middle-east.png",
+  "assets/tv-cards/14-coast-vs-country.png",
+  "assets/tv-cards/15-a-place-in-the-sun.png",
+  "assets/tv-cards/16-escape-to-the-country.png",
+  "assets/tv-cards/17-my-big-fat-gypsy-wedding.png",
+  "assets/tv-cards/18-walking-wartime-britain.png",
+  "assets/tv-cards/19-unearthed.png",
+  "assets/tv-cards/20-how-britain-won-ww2.png",
+  "assets/tv-cards/21-dambusters.png",
+  "assets/tv-cards/22-10-ways-the-victorians-changed-britain.png",
+  "assets/tv-cards/23-the-secret-life-of-lighthouses.png",
+  "assets/tv-cards/24-around-the-world-by-train-with-sir-tony-robinson.png",
+  "assets/tv-cards/25-rich-house-poor-house.png",
+  "assets/tv-cards/26-the-unshockable-dr-ronx.png",
+  "assets/tv-cards/27-british-planes-that-won-the-war.png",
+  "assets/tv-cards/28-vegas-24-7.png",
+  "assets/tv-cards/29-20-kids-and-counting.png",
+  "assets/tv-cards/30-impossible-railways.png",
+  "assets/tv-cards/31-walking-britain-s-lost-railways.png",
+  "assets/tv-cards/32-building-britain-s-canals.png",
+  "assets/tv-cards/33-great-american-railroad-journeys.png",
+  "assets/tv-cards/34-great-british-railway-journeys.png",
+  "assets/tv-cards/35-heathrow-13.png",
+  "assets/tv-cards/36-from-bronx-to-yale.png",
+  "assets/tv-cards/37-this-changes-everything.png",
+  "assets/tv-cards/38-oklahoma-s-deadliest-tornadoes.png",
+  "assets/tv-cards/39-don-t-get-done-get-dom.png",
+  "assets/tv-cards/40-heir-hunters.png",
+  "assets/tv-cards/41-z-tra-tomorrow.png",
+  "assets/tv-cards/42-silence.png",
+  "assets/tv-cards/43-pinhas.png",
+  "assets/tv-cards/44-the-equestrian.png",
+  "assets/tv-cards/45-fifty-five-shorts.png"
+];
+
   var catalogs = {
     cutting: {
       kicker: "Film book",
@@ -1075,6 +1124,11 @@
     if (!pages.length) return;
     bookIndex = ((index % pages.length) + pages.length) % pages.length;
     var page = pages[bookIndex];
+    var tvCard = document.getElementById("tv-card");
+    if (tvCard && typeof TV_CARDS !== "undefined" && TV_CARDS[bookIndex]) {
+      tvCard.src = TV_CARDS[bookIndex];
+      tvCard.alt = page.title || "";
+    }
     if (tvPlayer) {
       stopMedia(tvPlayer);
     stopMedia(aiPlayer);
@@ -1612,6 +1666,15 @@
       prevAi();
     });
   });
+
+
+  var tvCardEl = document.getElementById("tv-card");
+  if (tvCardEl) {
+    tvCardEl.style.cursor = "pointer";
+    tvCardEl.addEventListener("click", function () {
+      if (activeCatalog === "cutting") nextChannel();
+    }); // tv-card-click
+  }
 
   /* ---- Per-channel picture framing: he can play with size/position himself ---- */
   var FRAME_KEY = "br-tv-framing-v1";

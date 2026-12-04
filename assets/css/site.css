@@ -6911,3 +6911,71 @@ body {
 .book-portfolio[data-catalog="cutting"] .tv-set .tv-screen::after {
   z-index: 4 !important;
 }
+
+/* ============ books65: pre-composited Gemini-style TV cards for every channel ============ */
+.book-portfolio[data-catalog="cutting"] .tv-card-img {
+  display: block;
+  width: min(100%, calc((100dvh - 2 * var(--tv-inset, 1.25rem)) * (1024 / 576)));
+  height: auto;
+  margin-inline: auto;
+  filter: drop-shadow(0 26px 44px rgba(0, 0, 0, 0.55));
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-frame-img,
+.book-portfolio[data-catalog="cutting"] .tv-set .tv-screen,
+.book-portfolio[data-catalog="cutting"] .tv-knob,
+.book-portfolio[data-catalog="cutting"] .tv-brand,
+.book-portfolio[data-catalog="cutting"] .tv-stand {
+  display: none !important;
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-bezel {
+  width: auto !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  padding: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-set {
+  width: auto;
+}
+
+/* books65b: kill every prior screen display:block !important */
+.book-portfolio[data-catalog="cutting"] .tv-set .tv-screen,
+.book-portfolio[data-catalog="cutting"] .tv-set .tv-screen.is-filled,
+.book-portfolio[data-catalog="cutting"] .tv-set .tv-screen.is-filled.is-cover,
+.book-portfolio[data-catalog="cutting"] .tv-set .tv-screen.is-poster,
+.book-portfolio[data-catalog="cutting"] .tv-set .tv-screen.is-filled:not(.is-cover) {
+  display: none !important;
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-card-img {
+  width: min(920px, 100%, calc((100dvh - 2 * var(--tv-inset, 1.25rem)) * (1024 / 576))) !important;
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-bezel {
+  position: relative;
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-guide {
+  position: absolute;
+  inset: 8% 18% 12% 10%;
+  z-index: 20;
+  display: block;
+}
+.book-portfolio[data-catalog="cutting"] .tv-guide[hidden] {
+  display: none !important;
+}
+
+/* books67: TV cards are transparent PNGs — no black plate behind them */
+.book-portfolio[data-catalog="cutting"] .tv-card-img {
+  background: transparent !important;
+}
+
+.book-portfolio[data-catalog="cutting"] .tv-bezel,
+.book-portfolio[data-catalog="cutting"] .tv-set,
+.book-portfolio[data-catalog="cutting"] .tv-main {
+  background: transparent !important;
+}
