@@ -6497,3 +6497,55 @@ body {
 .tv-set .tv-screen.is-filled:not(.is-cover) .tv-caption {
   margin-top: 0;
 }
+
+/* ============ books61: stills masked into the CRT — full glass width ============ */
+/* Kill the floating aspect-ratio card. Picture + words share one continuous glass. */
+.tv-set .tv-screen.is-filled:not(.is-cover) {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+.tv-set .tv-screen.is-filled:not(.is-cover) .tv-media {
+  position: relative;
+  inset: auto;
+  flex: 0 0 calc(100% - clamp(88px, 22cqh, 124px)) !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  aspect-ratio: auto !important;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.tv-set .tv-screen.is-filled:not(.is-cover) .tv-media .book-still {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  background: #000;
+}
+
+.tv-set .tv-screen.is-filled:not(.is-cover) .tv-media .book-still img {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center center;
+  border-radius: 0;
+}
+
+.tv-set .tv-screen.is-filled:not(.is-cover) .tv-caption {
+  flex: 0 0 clamp(88px, 22cqh, 124px) !important;
+  align-self: stretch;
+  width: 100%;
+  margin: 0 !important;
+  border-radius: 0;
+  background: #000;
+}
