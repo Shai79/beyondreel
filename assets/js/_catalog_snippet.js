@@ -43,9 +43,9 @@
               synopsis: "Graeme meets worried owners and their dogs at Willows Hospital in Solihull — a different journey through the canine world.",
               company: "Avalon Media",
               channel: "Channel 5",
-              year: "",
+              year: "2023",
               credit: "Exec Producer: Tim Quicke",
-              meta: "Avalon Media · Channel 5",
+              meta: "Avalon Media · Channel 5 · 2023",
               image: "assets/thumbs/the-dog-hospital-with-graeme-hall.jpg"
             },
             {
@@ -103,9 +103,9 @@
               synopsis: "Sarah Beeny uses cameras and life-size floor plans to redesign homes so families can renovate instead of move.",
               company: "Outline Productions",
               channel: "UKTV",
-              year: "",
+              year: "2019",
               credit: "Producer / Director: Louise Young",
-              meta: "Outline Productions · UKTV",
+              meta: "Outline Productions · UKTV · 2019",
               image: "assets/thumbs/sarah-beeny-s-renovate-don-t-relocate.jpg"
             },
             {
@@ -143,9 +143,9 @@
               synopsis: "British couples swap grey skies for sun, sea and sand abroad.",
               company: "Freeform Productions",
               channel: "Channel 4",
-              year: "",
+              year: "2000–",
               credit: "Producer / Director: Amy Gelber",
-              meta: "Freeform Productions · Channel 4",
+              meta: "Freeform Productions · Channel 4 · 2000–",
               image: "assets/thumbs/a-place-in-the-sun.jpg"
             },
             {
@@ -163,9 +163,9 @@
               synopsis: "Helping prospective buyers find their dream home in the country.",
               company: "Fremantle Media",
               channel: "BBC One / BBC Two",
-              year: "",
+              year: "2002–",
               credit: "Producer / Director: Emma Smith",
-              meta: "Fremantle Media · BBC One / BBC Two",
+              meta: "Fremantle Media · BBC One / BBC Two · 2002–",
               image: "assets/thumbs/escape-to-the-country.jpg"
             },
             {
@@ -173,9 +173,9 @@
               synopsis: "Consumer-rights series with Dominic Littlewood fighting for viewers who have been done wrong.",
               company: "Flame TV",
               channel: "BBC One",
-              year: "",
+              year: "2006–15",
               credit: "Producer / Director: Adam Orr-Ewing",
-              meta: "Flame TV · BBC One",
+              meta: "Flame TV · BBC One · 2006–15",
               image: "assets/thumbs/don-t-get-done-get-dom.jpg"
             },
             {
@@ -183,9 +183,9 @@
               synopsis: "Tracing missing or unknown heirs entitled to estates before the Treasury collects the money.",
               company: "Flame TV",
               channel: "BBC One",
-              year: "",
+              year: "2007–18",
               credit: "Producer / Director: Sarah Rest",
-              meta: "Flame TV · BBC One",
+              meta: "Flame TV · BBC One · 2007–18",
               image: "assets/thumbs/heir-hunters.jpg"
             },
             {
@@ -193,9 +193,9 @@
               synopsis: "A window into the secretive, extravagant world of gypsies and travellers in Britain today. Additional editor.",
               company: "Firecracker",
               channel: "Channel 4",
-              year: "",
+              year: "2010–15",
               credit: "Producer / Director: Cara Francome",
-              meta: "Firecracker · Channel 4",
+              meta: "Firecracker · Channel 4 · 2010–15",
               image: "assets/thumbs/my-big-fat-gypsy-wedding.jpg"
             }
           ]
@@ -288,9 +288,9 @@
               synopsis: "Sir Tony Robinson jumps on and off trains around the globe for history, culture and adventure.",
               company: "Rumpus Media",
               channel: "Channel 5",
-              year: "",
+              year: "2019–20",
               credit: "Producer / Director: Fintan Maguire",
-              meta: "Rumpus Media · Channel 5",
+              meta: "Rumpus Media · Channel 5 · 2019–20",
               image: "assets/thumbs/around-the-world-by-train-with-sir-tony-robinson.jpg"
             },
             {
@@ -308,13 +308,13 @@
               synopsis: "An A&E medic takes the doctor to the streets — for people reluctant to walk into a clinic. Documentary pilot.",
               company: "The Garden Productions",
               channel: "BBC Three",
-              year: "",
+              year: "2020",
               credit: "Producer / Director: Jon Cahn",
-              meta: "The Garden Productions · BBC Three",
+              meta: "The Garden Productions · BBC Three · 2020",
               image: "assets/thumbs/the-unshockable-dr-ronx.jpg"
             },
             {
-              title: "The Planes That Built Britain",
+              title: "British Planes That Won the War",
               synopsis: "Prime-time history series on the aircraft that shaped Britain.",
               company: "October Films",
               channel: "Channel 5",
@@ -354,7 +354,7 @@
               image: "assets/thumbs/impossible-railways.jpg"
             },
             {
-              title: "Walking Britain's Lost Railway Lines",
+              title: "Walking Britain's Lost Railways",
               synopsis: "Rob Bell follows lines closed in the 1960s and the communities that grew up alongside them.",
               company: "Rumpus Media",
               channel: "Channel 5",
@@ -368,13 +368,13 @@
               synopsis: "Dan Jones on the unique stories behind three of Britain’s most iconic canals.",
               company: "Elephant House Studios",
               channel: "Channel 5",
-              year: "",
+              year: "2018",
               credit: "Producer / Director: Tom Cunningham",
-              meta: "Elephant House Studios · Channel 5",
+              meta: "Elephant House Studios · Channel 5 · 2018",
               image: "assets/thumbs/building-britain-s-canals.jpg"
             },
             {
-              title: "Great American Railway Journeys",
+              title: "Great American Railroad Journeys",
               synopsis: "Michael Portillo crosses the United States by train with an 1879 Appleton guidebook.",
               company: "Boundless Productions",
               channel: "BBC Two",
@@ -388,9 +388,9 @@
               synopsis: "Michael Portillo travels Britain’s railways with an 1840s Bradshaw’s Guide.",
               company: "Boundless Productions",
               channel: "BBC Two",
-              year: "",
+              year: "2010–",
               credit: "Producer / Director: Alison Kreps, John Comerford",
-              meta: "Boundless Productions · BBC Two",
+              meta: "Boundless Productions · BBC Two · 2010–",
               image: "assets/thumbs/great-british-railway-journeys.jpg"
             },
             {
@@ -418,19 +418,19 @@
               synopsis: "Naomi Klein on the link between climate destruction and inequality — and why everything changed.",
               company: "The Guardian",
               channel: "Guardian Docs",
-              year: "",
+              year: "2015",
               credit: "Producer / Director: Avi Lewis",
-              meta: "The Guardian · Guardian Docs",
+              meta: "The Guardian · Guardian Docs · 2015",
               image: "assets/thumbs/this-changes-everything.jpg"
             },
             {
-              title: "Oklahoma's Deadliest Tornado",
+              title: "Oklahoma's Deadliest Tornadoes",
               synopsis: "Scientists and survivors on extreme weather — and how communities can protect themselves. Fast turnaround.",
               company: "Pioneer Productions",
               channel: "Nova",
-              year: "",
+              year: "2013",
               credit: "Producer / Director: Lindsey Trueman",
-              meta: "Pioneer Productions · Nova",
+              meta: "Pioneer Productions · Nova · 2013",
               image: "assets/thumbs/oklahoma-s-deadliest-tornado.jpg"
             }
           ]
@@ -528,7 +528,7 @@
               channel: "Various",
               year: "2024–",
               credit: "Editor / Director",
-              meta: "Beyond · Various · 2024–",
+              meta: "Beyond Reel · AI film · 2024–",
               image: "assets/thumbs/showreel.jpg"
             },
             {
@@ -538,7 +538,7 @@
               channel: "Brand",
               year: "2024",
               credit: "Editor",
-              meta: "Beyond · Brand · 2024",
+              meta: "Beyond Reel · AI film · 2024",
               image: "assets/thumbs/base360.jpg"
             },
             {
@@ -548,7 +548,7 @@
               channel: "YouTube",
               year: "2024",
               credit: "Editor",
-              meta: "Beyond · YouTube · 2024",
+              meta: "Beyond Reel · AI film · 2024",
               image: "assets/thumbs/crypto-banter.jpg"
             },
             {
@@ -558,7 +558,7 @@
               channel: "Festivals",
               year: "2026",
               credit: "Director / Editor",
-              meta: "Beyond · Festivals · 2026",
+              meta: "Beyond Reel · AI film · 2026",
               image: "assets/blink-face.jpg"
             }
           ]
@@ -573,7 +573,7 @@
               channel: "Studio",
               year: "2024–",
               credit: "Founder",
-              meta: "Beyond · Studio · 2024–",
+              meta: "Beyond · Automation · 2024–",
               image: "assets/thumbs/beyond-auto.png"
             },
             {
@@ -583,7 +583,7 @@
               channel: "Social",
               year: "2024",
               credit: "Creator",
-              meta: "Beyond · Social · 2024",
+              meta: "Beyond · Automation · 2024",
               image: "assets/thumbs/invoice-chaser.jpg"
             },
             {
@@ -593,7 +593,7 @@
               channel: "Product",
               year: "2025",
               credit: "Creator",
-              meta: "Beyond · Product · 2025",
+              meta: "Beyond · Automation · 2025",
               image: "assets/beyond-chip.png"
             },
             {
@@ -603,7 +603,7 @@
               channel: "Product",
               year: "2025",
               credit: "Creator",
-              meta: "Beyond · Product · 2025",
+              meta: "Beyond · Automation · 2025",
               image: "assets/beyond-reel-logo.png"
             }
           ]

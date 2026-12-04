@@ -68,9 +68,9 @@ const tvPortfolio = {
               synopsis: "Graeme meets worried owners and their dogs at Willows Hospital in Solihull — a different journey through the canine world.",
               company: "Avalon Media",
               channel: "Channel 5",
-              year: "",
+              year: "2023",
               credit: "Exec Producer: Tim Quicke",
-              meta: "Avalon Media · Channel 5",
+              meta: "Avalon Media · Channel 5 · 2023",
               image: "assets/thumbs/the-dog-hospital-with-graeme-hall.jpg"
             },
             {
@@ -129,9 +129,9 @@ const tvPortfolio = {
               synopsis: "Sarah Beeny uses cameras and life-size floor plans to redesign homes so families can renovate instead of move.",
               company: "Outline Productions",
               channel: "UKTV",
-              year: "",
+              year: "2019",
               credit: "Producer / Director: Louise Young",
-              meta: "Outline Productions · UKTV",
+              meta: "Outline Productions · UKTV · 2019",
               image: "assets/thumbs/sarah-beeny-s-renovate-don-t-relocate.jpg",
               position: "center 70%"
             },
@@ -160,9 +160,9 @@ const tvPortfolio = {
               synopsis: "British couples swap grey skies for sun, sea and sand abroad.",
               company: "Freeform Productions",
               channel: "Channel 4",
-              year: "",
+              year: "2000–",
               credit: "Producer / Director: Amy Gelber",
-              meta: "Freeform Productions · Channel 4",
+              meta: "Freeform Productions · Channel 4 · 2000–",
               image: "assets/thumbs/a-place-in-the-sun.jpg"
             },
             {
@@ -170,9 +170,9 @@ const tvPortfolio = {
               synopsis: "Helping prospective buyers find their dream home in the country.",
               company: "Fremantle Media",
               channel: "BBC One / BBC Two",
-              year: "",
+              year: "2002–",
               credit: "Producer / Director: Emma Smith",
-              meta: "Fremantle Media · BBC One / BBC Two",
+              meta: "Fremantle Media · BBC One / BBC Two · 2002–",
               image: "assets/thumbs/escape-to-the-country.jpg"
             },
             {
@@ -180,9 +180,9 @@ const tvPortfolio = {
               synopsis: "A window into the secretive, extravagant world of gypsies and travellers in Britain today. Additional editor.",
               company: "Firecracker",
               channel: "Channel 4",
-              year: "",
+              year: "2010–15",
               credit: "Producer / Director: Cara Francome",
-              meta: "Firecracker · Channel 4",
+              meta: "Firecracker · Channel 4 · 2010–15",
               image: "assets/thumbs/my-big-fat-gypsy-wedding.jpg",
               position: "center 58%"
             },
@@ -256,9 +256,9 @@ const tvPortfolio = {
               synopsis: "Sir Tony Robinson jumps on and off trains around the globe for history, culture and adventure.",
               company: "Rumpus Media",
               channel: "Channel 5",
-              year: "",
+              year: "2019–20",
               credit: "Producer / Director: Fintan Maguire",
-              meta: "Rumpus Media · Channel 5",
+              meta: "Rumpus Media · Channel 5 · 2019–20",
               image: "assets/thumbs/around-the-world-by-train-with-sir-tony-robinson.jpg"
             },
             {
@@ -276,9 +276,9 @@ const tvPortfolio = {
               synopsis: "An A&E medic takes the doctor to the streets — for people reluctant to walk into a clinic. Documentary pilot.",
               company: "The Garden Productions",
               channel: "BBC Three",
-              year: "",
+              year: "2020",
               credit: "Producer / Director: Jon Cahn",
-              meta: "The Garden Productions · BBC Three",
+              meta: "The Garden Productions · BBC Three · 2020",
               image: "assets/thumbs/the-unshockable-dr-ronx.jpg"
             },
             {
@@ -336,9 +336,9 @@ const tvPortfolio = {
               synopsis: "Dan Jones on the unique stories behind three of Britain’s most iconic canals.",
               company: "Elephant House Studios",
               channel: "Channel 5",
-              year: "",
+              year: "2018",
               credit: "Producer / Director: Tom Cunningham",
-              meta: "Elephant House Studios · Channel 5",
+              meta: "Elephant House Studios · Channel 5 · 2018",
               image: "assets/thumbs/building-britain-s-canals.jpg"
             },
             {
@@ -356,9 +356,9 @@ const tvPortfolio = {
               synopsis: "Michael Portillo travels Britain’s railways with an 1840s Bradshaw’s Guide.",
               company: "Boundless Productions",
               channel: "BBC Two",
-              year: "",
+              year: "2010–",
               credit: "Producer / Director: Alison Kreps, John Comerford",
-              meta: "Boundless Productions · BBC Two",
+              meta: "Boundless Productions · BBC Two · 2010–",
               image: "assets/thumbs/great-british-railway-journeys.jpg"
             },
             {
@@ -392,9 +392,9 @@ const tvPortfolio = {
               synopsis: "Naomi Klein on the link between climate destruction and inequality — and why everything changed.",
               company: "The Guardian",
               channel: "Guardian Docs",
-              year: "",
+              year: "2015",
               credit: "Producer / Director: Avi Lewis",
-              meta: "The Guardian · Guardian Docs",
+              meta: "The Guardian · Guardian Docs · 2015",
               image: "assets/thumbs/this-changes-everything.jpg"
             },
             {
@@ -402,9 +402,9 @@ const tvPortfolio = {
               synopsis: "Scientists and survivors on extreme weather — and how communities can protect themselves. Fast turnaround.",
               company: "Pioneer Productions",
               channel: "Nova",
-              year: "",
+              year: "2013",
               credit: "Producer / Director: Lindsey Trueman",
-              meta: "Pioneer Productions · Nova",
+              meta: "Pioneer Productions · Nova · 2013",
               image: "assets/thumbs/oklahoma-s-deadliest-tornado.jpg"
             },
             {
@@ -412,9 +412,9 @@ const tvPortfolio = {
               synopsis: "Consumer-rights series with Dominic Littlewood fighting for viewers who have been done wrong.",
               company: "Flame TV",
               channel: "BBC One",
-              year: "",
+              year: "2006–15",
               credit: "Producer / Director: Adam Orr-Ewing",
-              meta: "Flame TV · BBC One",
+              meta: "Flame TV · BBC One · 2006–15",
               image: "assets/thumbs/don-t-get-done-get-dom.jpg"
             },
             {
@@ -422,9 +422,9 @@ const tvPortfolio = {
               synopsis: "Tracing missing or unknown heirs entitled to estates before the Treasury collects the money.",
               company: "Flame TV",
               channel: "BBC One",
-              year: "",
+              year: "2007–18",
               credit: "Producer / Director: Sarah Rest",
-              meta: "Flame TV · BBC One",
+              meta: "Flame TV · BBC One · 2007–18",
               image: "assets/thumbs/heir-hunters.jpg"
             },
           ]
@@ -439,7 +439,7 @@ const tvPortfolio = {
               channel: "Festivals",
               year: "2008",
               credit: "A film by Judd Ne'eman · Editor and scriptwriter",
-              meta: "Judd Ne'eman · Festivals",
+              meta: "Judd Ne'eman · Festivals · 2008",
               image: "assets/thumbs/z-tra-tomorrow.jpg"
             },
             {
@@ -449,7 +449,7 @@ const tvPortfolio = {
               channel: "Cinéfondation, Cannes",
               year: "2008",
               credit: "A film by Hadar Morag · Official selection, Cinéfondation, Festival de Cannes",
-              meta: "Hadar Morag · Cinéfondation, Cannes",
+              meta: "Film school · Cinéfondation, Cannes · 2008",
               image: "assets/thumbs/silence.jpg"
             },
             {
@@ -457,9 +457,9 @@ const tvPortfolio = {
               synopsis: "Student Academy Awards finalist short.",
               company: "Film school",
               channel: "Student Academy Awards",
-              year: "2009",
+              year: "2008",
               credit: "A film by Pini Tavger · Finalist, Student Academy Awards",
-              meta: "Pini Tavger · Student Academy Awards",
+              meta: "Film school · Student Academy Awards · 2008",
               image: "assets/thumbs/pinhas.jpg"
             },
             {
