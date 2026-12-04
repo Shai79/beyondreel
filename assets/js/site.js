@@ -145,9 +145,9 @@
               credit: "Exec Producers: Tim Quicke, Roger Oldham",
               meta: "Avalon Media · Channel 4 · 2022",
               image: "assets/thumbs/dirty-house-rescue-queens-of-clean.jpg",
+              titleInImage: true,
               captionBelow: true,
-              screenFit: "fill",
-              imageAspect: "24 / 7"
+              imageAspect: "1000 / 563"
             },
             {
               title: "The Real Marigold Hotel",
@@ -264,9 +264,7 @@
               image: "assets/thumbs/my-big-fat-gypsy-wedding.jpg",
               titleInImage: true,
               captionBelow: true,
-              imageAspect: "696 / 1024",
-              screenFit: "poster",
-              position: "center 58%"
+              imageAspect: "16 / 9"
             },
           ]
         },
@@ -541,8 +539,7 @@
               image: "assets/thumbs/oklahoma-s-deadliest-tornado.jpg",
               titleInImage: true,
               captionBelow: true,
-              imageAspect: "768 / 982",
-              screenFit: "poster"
+              imageAspect: "16 / 9"
             },
             {
               title: "Don't Get Done Get Dom",
