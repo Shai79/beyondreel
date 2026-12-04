@@ -6462,3 +6462,22 @@ body {
 .tv-set .tv-screen.is-filled .tv-media .book-still img[data-fit="contain"] {
   object-fit: contain !important;
 }
+
+/* ============ books59: picture + words as one centred block in the glass ============ */
+/* The media box hugs the still's own shape, so the picture no longer floats
+   in a black void with the synopsis stranded underneath it. */
+.tv-set .tv-screen.is-filled:not(.is-cover) {
+  justify-content: center;
+}
+
+.tv-set .tv-screen.is-filled:not(.is-cover) .tv-media {
+  flex: 0 1 auto;
+  align-self: center;
+  width: min(100%, calc((100cqh - clamp(88px, 22cqh, 124px)) * (var(--tv-media-aspect, 16 / 9))));
+  height: auto;
+  aspect-ratio: var(--tv-media-aspect, 16 / 9);
+}
+
+.tv-set .tv-screen.is-filled:not(.is-cover) .tv-caption {
+  flex: 0 1 auto;
+}

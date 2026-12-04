@@ -66,10 +66,9 @@
               year: "2021–26",
               credit: "Exec Producers: Tim Quicke, Will Stanford",
               meta: "Avalon Media · Channel 5 · 2021–26",
-              image: "assets/thumbs/dogs-real.jpg",
-              titleInImage: true,
+              image: "assets/thumbs/dogs-tv.jpg",
               captionBelow: true,
-              imageAspect: "16 / 9"
+              imageAspect: "3 / 2"
             },
             {
               title: "The Accused",
