@@ -6481,3 +6481,19 @@ body {
 .tv-set .tv-screen.is-filled:not(.is-cover) .tv-caption {
   flex: 0 1 auto;
 }
+
+/* ============ books60: raise every filled still to the top of the glass ============ */
+/* Queens (is-cover), Gypsy Wedding + Oklahoma (is-poster) keep their own layouts. */
+.tv-set .tv-screen.is-filled:not(.is-cover) {
+  justify-content: flex-start;
+}
+
+.tv-set .tv-screen.is-filled:not(.is-cover) .tv-media {
+  align-self: stretch;
+  width: 100%;
+  max-height: calc(100% - clamp(88px, 22cqh, 124px));
+}
+
+.tv-set .tv-screen.is-filled:not(.is-cover) .tv-caption {
+  margin-top: 0;
+}
